@@ -38,7 +38,6 @@
     .field{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;margin:5px 0 11px;font-size:14px;font-family:inherit}
     .btn{background:var(--p);color:#fff;border:0;border-radius:10px;padding:10px 15px;font-weight:700;cursor:pointer;margin:4px 6px 4px 0}
     .btn.gold{background:var(--acc)} .btn.sec{background:#e3eeec;color:var(--ink)}
-    .print-sheet{border:1px solid #cbd5e1;border-radius:12px;padding:22px;background:#fff;line-height:1.8;white-space:pre-wrap;margin-top:10px}
     .ai-fab{position:fixed;right:16px;bottom:16px;background:var(--acc);color:#fff;border:0;border-radius:999px;padding:13px 18px;font-weight:800;cursor:pointer;z-index:60;box-shadow:0 10px 24px #00000030}
     .ai-box{position:fixed;right:16px;bottom:72px;width:min(370px,93vw);background:#fff;border:1px solid var(--line);border-radius:16px;display:none;flex-direction:column;overflow:hidden;z-index:65;box-shadow:0 16px 40px #00000035}
     .ai-box.open{display:flex}
@@ -73,13 +72,13 @@
   </section>
 
   <section class="grid" id="grid">
-    <button class="card" type="button" data-k="passport ছবি" onclick="openTool('passport')">🪪<h3>পাসপোর্ট সাইজ ছবি</h3><p>৪১০×৫১০ + ব্যাকগ্রাউন্ড রঙ ও প্রিন্ট।</p><span class="go">ওপেন করুন →</span></button>
-    <button class="card" type="button" data-k="background ব্যাকগ্রাউন্ড" onclick="openTool('bg')">🖼️<h3>ব্যাকগ্রাউন্ড চেঞ্জ</h3><p>ন্যাচারাল টোন, রঙ ও API কাট।</p><span class="go">ওপেন করুন →</span></button>
-    <button class="card" type="button" data-k="resize kb রিসাইজ" onclick="openTool('resize')">📐<h3>ছবি রিসাইজ ও KB</h3><p>সাইজ ও KB কমিয়ে JPG।</p><span class="go">ওপেন করুন →</span></button>
-    <button class="card" type="button" data-k="certificate প্রত্যয়নপত্র" onclick="openTool('cert')">📜<h3>প্রত্যয়নপত্র</h3><p>তথ্য দিয়ে সাথে সাথে প্রিন্ট।</p><span class="go">ওপেন করুন →</span></button>
-    <button class="card" type="button" data-k="application আবেদনপত্র" onclick="openTool('app')">✍️<h3>আবেদনপত্র</h3><p>ছুটি/ভর্তি/চাকরির খসড়া ও প্রিন্ট।</p><span class="go">ওপেন করুন →</span></button>
-    <button class="card" type="button" data-k="form অনলাইন ফর্ম" onclick="openTool('form')">📝<h3>অনলাইন ফর্ম</h3><p>আবেদন ফর্ম পূরণ ও প্রিন্ট।</p><span class="go">ওপেন করুন →</span></button>
-    <button class="card" type="button" data-k="cv সিভি বায়োডাটা" onclick="openTool('cv')">📄<h3>সিভি (CV)</h3><p>প্রফেশনাল সিভি তৈরি ও প্রিন্ট।</p><span class="go">ওপেন করুন →</span></button>
+    <button class="card" type="button" data-k="passport ছবি" onclick="openTool('passport')">🪪<h3>পাসপোর্ট সাইজ ছবি</h3><p>৪১০×৫১০ + ব্যাকগ্রাউন্ড ও প্রিন্ট।</p><span class="go">ওপেন করুন →</span></button>
+    <button class="card" type="button" data-k="background ব্যাকগ্রাউন্ড" onclick="openTool('bg')">🖼️<h3>ব্যাকগ্রাউন্ড চেঞ্জ</h3><p>ন্যাচারাল টোন ও রঙ বদল।</p><span class="go">ওপেন করুন →</span></button>
+    <button class="card" type="button" data-k="resize kb রিসাইজ" onclick="openTool('resize')">📐<h3>ছবি রিসাইজ ও KB</h3><p>মাপ ও KB কমিয়ে JPG।</p><span class="go">ওপেন করুন →</span></button>
+    <button class="card" type="button" data-k="certificate প্রত্যয়নপত্র" onclick="openTool('cert')">📜<h3>প্রত্যয়নপত্র</h3><p>AI খসড়া + সাথে সাথে প্রিন্ট।</p><span class="go">ওপেন করুন →</span></button>
+    <button class="card" type="button" data-k="application আবেদনপত্র" onclick="openTool('app')">✍️<h3>আবেদনপত্র</h3><p>ছুটি/ভর্তি/চাকরি + প্রিন্ট।</p><span class="go">ওপেন করুন →</span></button>
+    <button class="card" type="button" data-k="form অনলাইন ফর্ম" onclick="openTool('form')">📝<h3>অনলাইন ফর্ম</h3><p>আবেদন ফর্ম + প্রিন্ট।</p><span class="go">ওপেন করুন →</span></button>
+    <button class="card" type="button" data-k="cv সিভি বায়োডাটা" onclick="openTool('cv')">📄<h3>সিভি (CV)</h3><p>বায়োডাটা/সিভি + প্রিন্ট।</p><span class="go">ওপেন করুন →</span></button>
     <button class="card" type="button" data-k="doc ডকুমেন্ট pdf" onclick="openTool('doc')">🗂️<h3>ডকুমেন্ট ও PDF</h3><p>TXT নামান বা Save as PDF।</p><span class="go">ওপেন করুন →</span></button>
   </section>
 </main>
@@ -154,14 +153,14 @@ function photoSuite(mode){
   const w = mode === 'resize' ? 600 : 410, h = mode === 'resize' ? 400 : 510;
   openModal(mode === 'bg' ? 'ব্যাকগ্রাউন্ড চেঞ্জ ও ন্যাচারাল টোন' : mode === 'passport' ? 'পাসপোর্ট সাইজ ছবি (৪১০×৫১০)' : 'ছবি রিসাইজ ও KB', `
     <input type="file" id="pf" accept="image/*" class="field">
-    <label>ব্যাকগ্রাউন্ড রঙ</label>
+    <label>ফ্রেম/ব্যাকগ্রাউন্ড রঙ</label>
     <select id="pbg" class="field">
       <option value="#1d4ed8">রয়্যাল ব্লু</option>
       <option value="#ffffff">সাদা</option>
       <option value="#15803d">সবুজ</option>
       <option value="#e2e8f0">ন্যাচারাল গ্রে</option>
     </select>
-    <label>ন্যাচারাল ব্রাইটনেস / কন্ট্রাস্ট</label>
+    <label>ন্যাচারাল ব্রাইটনেস</label>
     <input type="range" id="pbri" min="85" max="125" value="104" class="field">
     <canvas id="pcv" width="${w}" height="${h}" style="width:230px;border:1px solid #cbd5e1;display:block;margin-bottom:10px"></canvas>
     <div class="no-print">
@@ -178,7 +177,8 @@ function photoSuite(mode){
     if (!img) return;
     const bri = document.getElementById('pbri').value;
     ctx.filter = `brightness(${bri}%) contrast(105%)`;
-    const sc = Math.max(w / img.width, h / img.height);
+    const pad = mode === 'bg' ? 14 : 0;
+    const sc = Math.max((w - pad*2) / img.width, (h - pad*2) / img.height);
     const nw = img.width * sc, nh = img.height * sc;
     ctx.drawImage(img, (w - nw) / 2, (h - nh) / 2, nw, nh);
   };
@@ -205,7 +205,7 @@ function docSuite(key, title){
       <button class="btn sec" type="button" onclick="dlTxt()">TXT নামান</button>
     </div>
   `);
-  addBotMsg(`${title} ওপেন করা হয়েছে। প্রয়োজন হলে চ্যাটে নাম/বিষয় লিখলে আমি বদলে দিচ্ছি।`);
+  addBotMsg(`${title} ওপেন করা হয়েছে। প্রয়োজন হলে চ্যাটে নাম/বিষয় লিখলে আমি পাঠিয়ে দিচ্ছি।`);
 }
 function copyDoc(){ navigator.clipboard?.writeText(document.getElementById('docArea').value); }
 function dlTxt(){
