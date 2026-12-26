@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>BIJOY DIGITAL | Free Digital Tools</title>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation/selfie_segmentation.js" crossorigin="anonymous"></script>
   <style>
     :root{--bg:#f3f7f6;--surface:#fff;--ink:#132a2e;--muted:#52696d;--primary:#0f4c5c;--primary2:#1b7f79;--accent:#d97706;--line:#d5e3e1}
     *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif;background:var(--bg);color:var(--ink)}
@@ -22,7 +23,7 @@
     .modal-bd{padding:18px}
     .field{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;margin:6px 0 12px;font-size:14px}
     .btn{background:var(--primary);color:#fff;border:0;border-radius:10px;padding:10px 16px;font-weight:700;cursor:pointer;margin:4px 6px 4px 0}
-    .btn.warn{background:var(--accent)} .btn.alt{background:#e2ecea;color:var(--ink)}
+    .btn.warn{background:var(--accent)}
     .status{font-size:13px;font-weight:700;color:var(--primary);margin:6px 0 10px}
     @media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
     @media(max-width:480px){.grid{grid-template-columns:1fr}}
@@ -42,8 +43,8 @@
 <main>
   <h1 style="text-align:center;color:#0b3540">আপনার ডিজিটাল কাজ, এখন আরও সহজ</h1>
   <section class="grid" id="grid">
-    <button class="card" type="button" data-tool="passport">🪪<h3>পাসপোর্ট সাইজ ছবি</h3><p>৪১০×৫১০ + ব্যাকগ্রাউন্ড বদল।</p></button>
-    <button class="card" type="button" data-tool="bg">🖼️<h3>ব্যাকগ্রাউন্ড পরিবর্তন</h3><p>দ্রুত কাটা + নীল/সাদা/সবুজ।</p></button>
+    <button class="card" type="button" data-tool="passport">🪪<h3>পাসপোর্ট সাইজ ছবি</h3><p>মানুষ চিনে ব্যাকগ্রাউন্ড কেটে ১.৫×১.৯।</p></button>
+    <button class="card" type="button" data-tool="bg">🖼️<h3>ব্যাকগ্রাউন্ড পরিবর্তন</h3><p>Google AI দিয়ে নিখুঁতভাবে নীল/সাদা/সবুজ।</p></button>
     <button class="card" type="button" data-tool="resize">📐<h3>ছবি রিসাইজ ও KB</h3><p>মাপ ও KB কমিয়ে JPG।</p></button>
     <button class="card" type="button" data-tool="pdf">📄<h3>PDF Tools</h3><p>প্রিন্ট / Save as PDF।</p></button>
     <button class="card" type="button" data-tool="app">✍️<h3>বাংলা আবেদনপত্র</h3><p>খসড়া ও কপি।</p></button>
@@ -58,10 +59,7 @@
   </div>
 </div>
 
-<script type="module">
-let removeBgFn = null;
-import('https://esm.sh/@imgly/background-removal@1.4.5').then(m => { removeBgFn = m.removeBackground; }).catch(() => {});
-
+<script>
 const backdrop = document.getElementById('backdrop'), mTitle = document.getElementById('mTitle'), mBody = document.getElementById('mBody');
 const openModal = (t, h) => { mTitle.textContent = t; mBody.innerHTML = h; backdrop.classList.add('show'); };
 const closeModal = () => backdrop.classList.remove('show');
@@ -82,62 +80,103 @@ function openAuth(mode){
 document.getElementById('signupBtn').onclick = () => openAuth('signup');
 refreshAuth();
 
-function quickCut(img, tol = 45){
-  const c = document.createElement('canvas'); c.width = img.width; c.height = img.height;
-  const ctx = c.getContext('2d'); ctx.drawImage(img, 0, 0);
-  const d = ctx.getImageData(0, 0, c.width, c.height), p = d.data, w = c.width, h = c.height;
-  const bg = [p[0], p[1], p[2]], seen = new Uint8Array(w * h);
-  const q = [0, w-1, (h-1)*w, w*h-1];
-  const near = i => Math.abs(p[i]-bg[0]) + Math.abs(p[i+1]-bg[1]) + Math.abs(p[i+2]-bg[2]) < tol*3;
-  while (q.length){
-    const i = q.pop(); if (i < 0 || i >= w*h || seen[i]) continue; seen[i] = 1;
-    if (!near(i*4)) continue; p[i*4+3] = 0;
-    const x = i%w, y = (i/w)|0;
-    if (x>0) q.push(i-1); if (x<w-1) q.push(i+1); if (y>0) q.push(i-w); if (y<h-1) q.push(i+w);
-  }
-  ctx.putImageData(d, 0, 0); return c;
+let selfieSeg = null;
+function getSegmenter(){
+  if (selfieSeg) return selfieSeg;
+  selfieSeg = new SelfieSegmentation({
+    locateFile: (file) => `https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation/${file}`
+  });
+  selfieSeg.setOptions({ modelSelection: 1 });
+  return selfieSeg;
 }
 
 function photoTool(tool){
   const w = tool === 'resize' ? 600 : 410, h = tool === 'resize' ? 400 : 510;
   openModal(tool === 'bg' ? 'ব্যাকগ্রাউন্ড পরিবর্তন' : tool === 'passport' ? 'পাসপোর্ট সাইজ ছবি (৪১০×৫১০)' : 'ছবি রিসাইজ ও KB', `
     <input type="file" id="fIn" accept="image/*" class="field">
-    <select id="bgCol" class="field"><option value="#1d4ed8">রয়্যাল ব্লু</option><option value="#ffffff">সাদা</option><option value="#15803d">সবুজ</option></select>
-    <div class="status" id="st">ছবি দিন</div>
-    <canvas id="cv" width="${w}" height="${h}" style="width:230px;border:1px solid #cbd5e1;display:block;margin-bottom:10px"></canvas>
-    <button class="btn warn" type="button" id="fastBtn">দ্রুত ব্যাকগ্রাউন্ড কাটুন</button>
-    <button class="btn alt" type="button" id="aiBtn">AI চেষ্টা করুন (৫ সে.)</button>
+    <select id="bgCol" class="field">
+      <option value="#1d4ed8">রয়্যাল ব্লু</option>
+      <option value="#ffffff">সাদা</option>
+      <option value="#15803d">সবুজ</option>
+      <option value="#e11d48">লাল</option>
+    </select>
+    <div class="status" id="st">ছবি নির্বাচন করুন</div>
+    <canvas id="cv" width="${w}" height="${h}" style="width:240px;border:1px solid #cbd5e1;display:block;margin-bottom:10px"></canvas>
+    <button class="btn warn" type="button" id="aiBtn">AI ব্যাকগ্রাউন্ড বদলান</button>
     <button class="btn" type="button" id="dlBtn">JPG নামান</button>
   `);
+
   const cv = document.getElementById('cv'), ctx = cv.getContext('2d'), st = document.getElementById('st');
-  let raw = null, orig = null, cut = null;
-  const draw = () => {
-    ctx.fillStyle = document.getElementById('bgCol').value; ctx.fillRect(0,0,w,h);
-    const src = cut || orig; if (!src) return;
-    const sc = Math.max(w/src.width, h/src.height), nw = src.width*sc, nh = src.height*sc;
-    ctx.drawImage(src, (w-nw)/2, (h-nh)/2, nw, nh);
-  };
-  draw();
+  let origImg = null, lastMask = null;
+
+  function drawWithMask(){
+    const bg = document.getElementById('bgCol').value;
+    ctx.clearRect(0, 0, w, h);
+    if (!origImg) { ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h); return; }
+
+    const sc = Math.max(w / origImg.width, h / origImg.height);
+    const nw = origImg.width * sc, nh = origImg.height * sc;
+    const dx = (w - nw) / 2, dy = (h - nh) / 2;
+
+    if (!lastMask) {
+      ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
+      ctx.drawImage(origImg, dx, dy, nw, nh);
+      return;
+    }
+
+    ctx.save();
+    ctx.drawImage(lastMask, dx, dy, nw, nh);
+    ctx.globalCompositeOperation = 'source-in';
+    ctx.drawImage(origImg, dx, dy, nw, nh);
+    ctx.globalCompositeOperation = 'destination-over';
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, w, h);
+    ctx.restore();
+  }
+
+  drawWithMask();
+
   document.getElementById('fIn').onchange = e => {
-    raw = e.target.files?.[0] || null; cut = null; if (!raw) return;
-    const img = new Image(); img.onload = () => { orig = img; draw(); st.textContent = 'ছবি এসেছে। "দ্রুত ব্যাকগ্রাউন্ড কাটুন" চাপুন।'; };
-    img.src = URL.createObjectURL(raw);
+    const f = e.target.files?.[0]; if (!f) return;
+    lastMask = null;
+    const img = new Image();
+    img.onload = () => { origImg = img; drawWithMask(); st.textContent = 'ছবি লোড হয়েছে। "AI ব্যাকগ্রাউন্ড বদলান" চাপুন।'; };
+    img.src = URL.createObjectURL(f);
   };
-  document.getElementById('bgCol').onchange = draw;
-  document.getElementById('fastBtn').onclick = () => {
-    if (!orig) return (st.textContent = 'আগে ছবি দিন।');
-    cut = quickCut(orig, 48); draw(); st.textContent = 'ব্যাকগ্রাউন্ড বদলেছে। রঙ পাল্টে JPG নামান।';
-  };
+
+  document.getElementById('bgCol').onchange = drawWithMask;
+
   document.getElementById('aiBtn').onclick = async () => {
-    if (!raw || !removeBgFn) return (st.textContent = 'AI রেডি নয়; "দ্রুত ব্যাকগ্রাউন্ড কাটুন" ব্যবহার করুন।');
-    st.textContent = 'AI চেষ্টা চলছে...';
-    const timeout = new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 5000));
+    if (!origImg) { st.textContent = 'আগে ছবি দিন।'; return; }
+    st.textContent = 'Google AI মানুষ আলাদা করছে... (২-৫ সেকেন্ড)';
     try {
-      const blob = await Promise.race([removeBgFn(raw), timeout]);
-      const img = new Image(); img.onload = () => { cut = img; draw(); st.textContent = 'AI ব্যাকগ্রাউন্ড কাটা শেষ!'; };
-      img.src = URL.createObjectURL(blob);
-    } catch {
-      cut = quickCut(orig, 48); draw(); st.textContent = 'AI সময় নেওয়ায় দ্রুত কাটায় বদলে দেওয়া হয়েছে।';
+      const seg = getSegmenter();
+      seg.onResults((results) => {
+        lastMask = results.segmentationMask;
+        drawWithMask();
+        st.textContent = 'হয়ে গেছে! এখন রঙ পাল্টে JPG নামান।';
+      });
+      await seg.send({ image: origImg });
+    } catch (err) {
+      st.textContent = 'নেটওয়ার্ক সমস্যা, আবার চেষ্টা করুন।';
     }
   };
-  document.get
+
+  document.getElementById('dlBtn').onclick = () => {
+    const a = document.createElement('a');
+    a.href = cv.toDataURL('image/jpeg', 0.92);
+    a.download = `bijoy-${tool}.jpg`;
+    a.click();
+  };
+}
+
+document.getElementById('grid').addEventListener('click', e => {
+  const t = e.target.closest('.card')?.dataset.tool; if (!t) return;
+  if (['passport','bg','resize'].includes(t)) return photoTool(t);
+  if (t === 'pdf') return openModal('PDF Tools', '<textarea class="field" rows="6" placeholder="লেখা লিখুন..."></textarea><button class="btn" onclick="window.print()">Save as PDF</button>');
+  if (t === 'app') return openModal('বাংলা আবেদনপত্র', '<textarea class="field" rows="6">বরাবর,\nঅধ্যক্ষ মহোদয়,\nবিষয়: ছুটির আবেদন।</textarea><button class="btn" onclick="window.print()">প্রিন্ট</button>');
+  openModal('অনলাইন ডকুমেন্ট', '<textarea class="field" id="dt" rows="6"></textarea><button class="btn" id="dl">TXT</button>'), document.getElementById('dl').onclick = () => { const b = new Blob([document.getElementById('dt').value],{type:'text/plain;charset=utf-8'}); const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'doc.txt'; a.click(); };
+});
+</script>
+</body>
+</html>
