@@ -1,97 +1,324 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="bn">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#123b73">
-<title>BIJOY DIGITAL | Free Digital Tools</title>
-<style>
-:root{--blue:#123b73;--blue2:#1769aa;--sky:#eaf4ff;--ink:#172b45;--muted:#64748b;--white:#fff}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif;background:#f5f8fc;color:var(--ink)}
-header{background:linear-gradient(120deg,#102e59,#1769b9);color:white;padding:15px 5%}
-nav{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:14px}
-.brand{font-size:20px;font-weight:900;letter-spacing:.4px}.free{font-size:12px;border:1px solid #ffffff70;border-radius:20px;padding:7px 12px}
-main{max-width:1100px;margin:auto;padding:28px 16px 40px}.hero{text-align:center;padding:12px 0 24px}
-.tag{display:inline-block;background:#dceeff;color:#15528b;border-radius:30px;padding:7px 13px;font-size:13px;font-weight:700}
-h1{font-size:clamp(26px,5vw,42px);margin:12px 0 8px}.hero p{color:var(--muted);max-width:650px;margin:0 auto 18px;line-height:1.8}
-.search{max-width:560px;margin:auto;display:flex;background:white;border:1px solid #d8e4f0;border-radius:14px;padding:6px;box-shadow:0 8px 20px #173c6410}
-.search input{border:0;outline:0;flex:1;min-width:0;padding:10px;font-size:15px}.search button,.btn{border:0;border-radius:10px;background:var(--blue);color:white;padding:10px 16px;font-weight:700;cursor:pointer}
-.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px 0 14px}.section-head h2{font-size:22px;margin:0}.muted{color:var(--muted);font-size:13px}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.tool{background:white;border:1px solid #e2eaf3;border-radius:17px;padding:18px;text-align:left;box-shadow:0 5px 18px #173c6408;cursor:pointer;transition:.15s}
-.tool:hover{transform:translateY(-2px);box-shadow:0 10px 24px #173c6415}.ico{width:46px;height:46px;border-radius:13px;background:var(--sky);display:grid;place-items:center;font-size:23px;margin-bottom:10px}
-.tool h3{font-size:17px;margin:0 0 6px}.tool p{font-size:13px;color:var(--muted);margin:0;line-height:1.6}
-.panel{display:none;background:white;border:1px solid #dfe8f2;border-radius:18px;padding:20px;margin-top:22px;box-shadow:0 8px 25px #173c6410}
-.panel.active{display:block}.panel h2{margin:0 0 8px}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
-input,textarea,select{font:inherit}input[type=file]{max-width:100%;padding:9px;border:1px solid #d7e1ec;border-radius:9px;background:#fff}
-.field{width:100%;padding:10px;border:1px solid #d7e1ec;border-radius:9px;margin:5px 0 12px}
-textarea.field{min-height:130px;resize:vertical}.btn.secondary{background:#eaf1f8;color:#173b66}.btn.green{background:#137b55}
-.output{background:#f3f8fd;border-radius:12px;padding:12px;margin-top:12px;white-space:pre-wrap;overflow-wrap:anywhere}
-canvas{max-width:100%;height:auto;border:1px solid #d7e1ec;border-radius:8px;background:white}
-.notice{margin-top:24px;padding:14px;border-radius:13px;background:#eaf4ff;color:#36516e;font-size:13px;line-height:1.7}
-footer{text-align:center;padding:24px;color:#718096;font-size:12px;border-top:1px solid #e5edf5}
-.hidden{display:none!important}.small{font-size:12px;color:var(--muted)}.close{float:right;background:#eef3f8;color:#234;border:0;border-radius:8px;padding:7px 10px}
-@media(max-width:700px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tool{padding:14px}.tool h3{font-size:15px}main{padding:22px 12px 32px}}
-@media(max-width:420px){.grid{grid-template-columns:1fr 1fr}.tool p{font-size:12px}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#123b73">
+  <meta name="description" content="BIJOY DIGITAL — বিনামূল্যে অনলাইন ডিজিটাল টুলস।">
+  <title>BIJOY DIGITAL | Free Digital Tools</title>
+  <style>
+    :root{
+      --blue:#123b73;
+      --blue2:#1769aa;
+      --sky:#eaf4ff;
+      --ink:#172b45;
+      --muted:#64748b;
+      --white:#fff;
+      --border:#e2eaf3;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif;
+      background:#f5f8fc;
+      color:var(--ink);
+    }
+    :focus-visible{
+      outline:3px solid #5bb5ff;
+      outline-offset:2px;
+    }
+    header{
+      background:linear-gradient(120deg,#102e59,#1675b9);
+      color:var(--white);
+      padding:18px 5%;
+      box-shadow:0 5px 20px rgba(18,59,115,.13);
+    }
+    .nav{
+      max-width:1100px;
+      margin:auto;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:14px;
+    }
+    .brand{font-size:20px;font-weight:900;letter-spacing:.5px}
+    .brand span{color:#9dd8ff}
+    .free{
+      font-size:12px;
+      border:1px solid rgba(255,255,255,.45);
+      border-radius:30px;
+      padding:7px 12px;
+      white-space:nowrap;
+    }
+    main{max-width:1100px;margin:auto;padding:32px 5% 55px}
+    .hero{text-align:center;padding:30px 12px 28px}
+    .tag{
+      display:inline-block;
+      background:#dceeff;
+      color:#15528b;
+      border-radius:30px;
+      padding:7px 13px;
+      font-size:13px;
+      font-weight:700;
+    }
+    h1{
+      font-size:clamp(29px,6vw,48px);
+      line-height:1.2;
+      margin:16px 0 10px;
+      color:#102f59;
+    }
+    .hero p{
+      color:var(--muted);
+      max-width:620px;
+      margin:0 auto 22px;
+      line-height:1.8;
+    }
+    .search{
+      max-width:560px;
+      margin:auto;
+      display:flex;
+      background:var(--white);
+      border:1px solid #d8e4f0;
+      border-radius:14px;
+      padding:6px;
+      box-shadow:0 8px 28px rgba(23,60,100,.06);
+    }
+    .search input{
+      border:0;
+      outline:none;
+      flex:1;
+      min-width:0;
+      padding:12px;
+      font-size:15px;
+      background:transparent;
+      color:var(--ink);
+    }
+    .search button{
+      border:0;
+      border-radius:10px;
+      background:var(--blue);
+      color:var(--white);
+      padding:0 18px;
+      font-weight:700;
+      cursor:pointer;
+      transition:background .15s ease;
+    }
+    .search button:hover{background:var(--blue2)}
+    .section-head{
+      display:flex;
+      align-items:end;
+      justify-content:space-between;
+      gap:12px;
+      margin:24px 0 16px;
+    }
+    h2{font-size:22px;margin:0;color:#16375f}
+    .section-head small{color:var(--muted)}
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:15px;
+    }
+    .tool{
+      background:var(--white);
+      border:1px solid var(--border);
+      border-radius:17px;
+      padding:19px;
+      text-align:left;
+      box-shadow:0 5px 18px rgba(23,60,100,.03);
+      transition:transform .18s ease,box-shadow .18s ease;
+      display:flex;
+      flex-direction:column;
+    }
+    .tool:hover{
+      transform:translateY(-3px);
+      box-shadow:0 12px 28px rgba(23,60,100,.08);
+    }
+    .ico{
+      width:46px;
+      height:46px;
+      border-radius:13px;
+      background:var(--sky);
+      display:grid;
+      place-items:center;
+      font-size:23px;
+      margin-bottom:12px;
+      flex-shrink:0;
+    }
+    .tool h3{font-size:17px;margin:0 0 6px}
+    .tool p{
+      font-size:13px;
+      color:var(--muted);
+      line-height:1.6;
+      margin:0 0 13px;
+      flex:1;
+    }
+    .tool a{
+      color:var(--blue2);
+      text-decoration:none;
+      font-size:13px;
+      font-weight:800;
+      display:inline-flex;
+      align-items:center;
+      flex-wrap:wrap;
+      gap:5px;
+      width:fit-content;
+    }
+    .tool a:hover{text-decoration:underline}
+    .status{
+      display:inline-block;
+      background:#f1f5f9;
+      color:#64748b;
+      border-radius:20px;
+      padding:4px 8px;
+      font-size:10px;
+      font-weight:700;
+    }
+    .empty{
+      grid-column:1/-1;
+      text-align:center;
+      background:var(--white);
+      border:1px dashed #cbd5e1;
+      border-radius:16px;
+      padding:28px 18px;
+      color:var(--muted);
+    }
+    .empty button{
+      margin-top:10px;
+      border:0;
+      background:var(--sky);
+      color:var(--blue);
+      font-weight:700;
+      padding:8px 14px;
+      border-radius:10px;
+      cursor:pointer;
+    }
+    .notice{
+      margin-top:25px;
+      background:var(--sky);
+      border:1px solid #d4e8fb;
+      padding:16px;
+      border-radius:14px;
+      color:#315779;
+      font-size:13px;
+      line-height:1.7;
+    }
+    footer{
+      text-align:center;
+      padding:24px;
+      color:#718096;
+      font-size:12px;
+      border-top:1px solid #e5edf5;
+    }
+    @media(max-width:760px){
+      .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .section-head{align-items:start;flex-direction:column}
+    }
+    @media(max-width:440px){
+      main{padding-top:18px}
+      .grid{grid-template-columns:1fr}
+      .tool{
+        display:grid;
+        grid-template-columns:48px 1fr;
+        column-gap:12px;
+        align-items:start;
+      }
+      .ico{grid-row:span 3;margin:0}
+      .tool h3{align-self:end}
+      .tool p{margin-bottom:6px}
+      .tool a{align-self:start}
+      .free{font-size:11px}
+    }
+  </style>
 </head>
 <body>
-<header><nav><div class="brand">BIJOY DIGITAL</div><div class="free">✓ সম্পূর্ণ ফ্রি টুলস</div></nav></header>
+<header>
+  <div class="nav">
+    <div class="brand">BIJOY <span>DIGITAL</span></div>
+    <div class="free">✓ সম্পূর্ণ ফ্রি</div>
+  </div>
+</header>
 <main>
-<section class="hero">
-<span class="tag">এক জায়গায় প্রয়োজনীয় সব ডিজিটাল টুলস</span>
-<h1>আপনার ডিজিটাল কাজ,<br>এখন আরও সহজ</h1>
-<p>ছবি, PDF, আবেদনপত্র, পোস্টার ও ডিজিটাল ডকুমেন্টের দরকারি কাজ করুন সহজে। কোনো অ্যাকাউন্ট ছাড়াই ব্যবহার করুন।</p>
-<div class="search"><input id="searchInput" placeholder="কোন টুল খুঁজছেন? যেমন: PDF, ছবি..." oninput="filterTools()"><button onclick="filterTools()">খুঁজুন</button></div>
-</section>
-<div class="section-head"><h2>আমাদের টুলস</h2><small class="muted" id="toolCount">৮টি টুল</small></div>
-<section class="grid" id="toolGrid">
-<button class="tool" data-search="passport photo পাসপোর্ট সাইজ ছবি" onclick="openTool('passport')"><div class="ico">🪪</div><h3>পাসপোর্ট সাইজ ছবি</h3><p>ছবি ৪১৩×৫৩১ পিক্সেলে তৈরি করুন।</p></button>
-<button class="tool" data-search="background remove ব্যাকগ্রাউন্ড রিমুভ" onclick="openTool('bg')"><div class="ico">🖼️</div><h3>ব্যাকগ্রাউন্ড পরিবর্তন</h3><p>ছবির পেছনের একরঙা অংশ স্বচ্ছ/নীল করুন।</p></button>
-<button class="tool" data-search="image resize compress kb ছবি রিসাইজ" onclick="openTool('image')"><div class="ico">📐</div><h3>ছবি রিসাইজ ও KB</h3><p>ছবির মাপ ও ফাইল সাইজ কমান।</p></button>
-<button class="tool" data-search="pdf merge compress convert split pdf" onclick="openTool('pdf')"><div class="ico">📄</div><h3>PDF Tools</h3><p>PDF জোড়া, পৃষ্ঠা আলাদা ও কমপ্রেস করুন।</p></button>
-<button class="tool" data-search="application বাংলা আবেদনপত্র" onclick="openTool('application')"><div class="ico">✍️</div><h3>বাংলা আবেদনপত্র</h3><p>তথ্য দিয়ে আবেদনপত্র তৈরি ও কপি করুন।</p></button>
-<button class="tool" data-search="poster banner design পোস্টার ব্যানার" onclick="openTool('poster')"><div class="ico">🎨</div><h3>পোস্টার ও ব্যানার</h3><p>লেখা দিয়ে সহজ পোস্টার তৈরি করুন।</p></button>
-<button class="tool" data-search="visiting card business card ভিজিটিং কার্ড" onclick="openTool('card')"><div class="ico">💳</div><h3>ভিজিটিং কার্ড</h3><p>নিজের তথ্য দিয়ে কার্ড তৈরি করুন।</p></button>
-<button class="tool" data-search="form online document অনলাইন ডকুমেন্ট" onclick="openTool('doc')"><div class="ico">📝</div><h3>অনলাইন ডকুমেন্ট</h3><p>লেখা লিখুন এবং TXT ফাইল ডাউনলোড করুন।</p></button>
-</section>
+  <section class="hero">
+    <span class="tag">এক জায়গায় প্রয়োজনীয় সব ডিজিটাল টুলস</span>
+    <h1>আপনার ডিজিটাল কাজ,<br>এখন আরও সহজ</h1>
+    <p>ছবি, PDF, ডকুমেন্ট ও ডিজাইনের দরকারি টুলস এক জায়গায়। কোনো অ্যাকাউন্ট ছাড়াই ব্যবহার করার লক্ষ্য নিয়ে তৈরি BIJOY DIGITAL।</p>
+    <form class="search" onsubmit="event.preventDefault(); filterTools();">
+      <input id="searchInput" type="search" placeholder="কোন টুল খুঁজছেন? যেমন: PDF, ছবি..." aria-label="টুল খুঁজুন">
+      <button type="submit">খুঁজুন</button>
+    </form>
+  </section>
 
-<section class="panel" id="panel">
-<button class="close" onclick="closeTool()">বন্ধ করুন ✕</button><div id="panelContent"></div>
-</section>
-<div class="notice">ℹ️ <b>গুরুত্বপূর্ণ:</b> আপনার ফাইল এই ব্রাউজারেই প্রক্রিয়া করা হয়; সার্ভারে আপলোড করা হয় না। ব্যাকগ্রাউন্ড পরিবর্তনের টুলটি একরঙা ব্যাকগ্রাউন্ডের জন্য সাধারণ রঙ-ভিত্তিক পদ্ধতি ব্যবহার করে, AI দিয়ে নিখুঁত মানুষ/বস্তুর কাটআউট নয়। PDF টুল ব্যবহারে ইন্টারনেট সংযোগ প্রয়োজন হতে পারে।</div>
+  <div class="section-head">
+    <h2>আমাদের টুলস</h2>
+    <small id="toolCount" aria-live="polite">৮টি বিভাগ</small>
+  </div>
+  <section class="grid" id="toolGrid">
+    <article class="tool" data-search="passport photo পাসপোর্ট ছবি">
+      <div class="ico">🪪</div><h3>পাসপোর্ট সাইজ ছবি</h3>
+      <p>ছবি নির্দিষ্ট মাপে সাজানোর টুল।</p><a href="#coming">শিগগিরই আসছে <span class="status">Coming soon</span></a>
+    </article>
+    <article class="tool" data-search="background remove ব্যাকগ্রাউন্ড">
+      <div class="ico">🖼️</div><h3>ব্যাকগ্রাউন্ড রিমুভ</h3>
+      <p>ছবির ব্যাকগ্রাউন্ড পরিবর্তনের সুবিধা।</p><a href="#coming">শিগগিরই আসছে <span class="status">Coming soon</span></a>
+    </article>
+    <article class="tool" data-search="image resize compress kb ছবি রিসাইজ">
+      <div class="ico">📐</div><h3>ছবি রিসাইজ ও KB</h3>
+      <p>ছবির সাইজ ও ফাইলের পরিমাণ কমানোর টুল।</p><a href="#coming">শিগগিরই আসছে <span class="status">Coming soon</span></a>
+    </article>
+    <article class="tool" data-search="pdf merge compress convert পিডিএফ">
+      <div class="ico">📄</div><h3>PDF Tools</h3>
+      <p>PDF কমপ্রেস, একত্র করা ও কনভার্ট।</p><a href="#coming">শিগগিরই আসছে <span class="status">Coming soon</span></a>
+    </article>
+    <article class="tool" data-search="application বাংলা আবেদনপত্র document">
+      <div class="ico">✍️</div><h3>বাংলা আবেদনপত্র</h3>
+      <p>প্রয়োজনীয় আবেদনপত্রের খসড়া তৈরি।</p><a href="#coming">শিগগিরই আসছে <span class="status">Coming soon</span></a>
+    </article>
+    <article class="tool" data-search="poster banner design পোস্টার ব্যানার">
+      <div class="ico">🎨</div><h3>পোস্টার ও ব্যানার</h3>
+      <p>সহজে ডিজাইন তৈরির টুল।</p><a href="#coming">শিগগিরই আসছে <span class="status">Coming soon</span></a>
+    </article>
+    <article class="tool" data-search="visiting card business card ভিজিটিং কার্ড">
+      <div class="ico">💳</div><h3>ভিজিটিং কার্ড</h3>
+      <p>নিজের বা প্রতিষ্ঠানের কার্ড ডিজাইন।</p><a href="#coming">শিগগিরই আসছে <span class="status">Coming soon</span></a>
+    </article>
+    <article class="tool" data-search="form online document ফর্ম ডকুমেন্ট">
+      <div class="ico">🗂️</div><h3>অনলাইন ডকুমেন্ট</h3>
+      <p>দরকারি ফর্ম ও ডকুমেন্ট সহায়তা।</p><a href="#coming">শিগগিরই আসছে <span class="status">Coming soon</span></a>
+    </article>
+    <div class="empty" id="emptyState" hidden>
+      এই নামে কোনো টুল পাওয়া যায়নি।
+      <div><button type="button" onclick="resetSearch()">সব টুল দেখুন</button></div>
+    </div>
+  </section>
+
+  <div class="notice" id="coming">
+    <strong>ℹ️ গুরুত্বপূর্ণ:</strong> এটি BIJOY DIGITAL-এর প্রথম হোমপেজ সংস্করণ। টুলগুলোর কাজ একে একে যুক্ত করা হবে। কিছু উন্নত সুবিধার জন্য আলাদা সার্ভার বা API লাগতে পারে; সেগুলো যুক্ত না হওয়া পর্যন্ত কোনো টুলকে চালু বলে দেখানো হবে না।
+  </div>
 </main>
-<footer>© 2026 BIJOY DIGITAL · সকল স্বত্ব সংরক্ষিত</footer>
+<footer>© 2026 BIJOY DIGITAL · সবার জন্য বিনামূল্যে ডিজিটাল টুলস</footer>
 <script>
-function filterTools(){let q=document.getElementById('searchInput').value.trim().toLowerCase(),n=0;document.querySelectorAll('.tool').forEach(c=>{let ok=!q||(c.innerText+' '+c.dataset.search).toLowerCase().includes(q);c.style.display=ok?'block':'none';if(ok)n++});document.getElementById('toolCount').textContent=n+'টি টুল';}
-const panel=document.getElementById('panel'),content=document.getElementById('panelContent');
-function openTool(name){panel.classList.add('active');let t={
-passport:`<h2>🪪 পাসপোর্ট সাইজ ছবি</h2><p class="muted">ছবি বাছুন। ছবিটি মাঝখানে রেখে ৪১৩×৫৩১ পিক্সেলে তৈরি হবে।</p><input type="file" id="passFile" accept="image/*"><div class="row"><label>ব্যাকগ্রাউন্ড <select id="passBg"><option value="#ffffff">সাদা</option><option value="#87ceeb" selected>হালকা নীল</option><option value="#123b73">গাঢ় নীল</option></select></label><button class="btn" onclick="makePassport()">ছবি তৈরি</button></div><canvas id="passCanvas" width="413" height="531"></canvas><div><button class="btn green" onclick="downloadCanvas('passCanvas','passport-photo.jpg')">ডাউনলোড</button></div>`,
-bg:`<h2>🖼️ ব্যাকগ্রাউন্ড পরিবর্তন</h2><p class="muted">এটি একরঙা পেছনের রং সরাতে পারে। জটিল ব্যাকগ্রাউন্ডে ফল নিখুঁত নাও হতে পারে।</p><input type="file" id="bgFile" accept="image/*"><div class="row"><label>যে রং সরাবেন <input type="color" id="removeColor" value="#ffffff"></label><label>সহনশীলতা <input type="range" id="tolerance" min="0" max="150" value="45"></label><label>নতুন রং <input type="color" id="newColor" value="#87ceeb"></label><button class="btn" onclick="changeBg()">পরিবর্তন</button></div><canvas id="bgCanvas"></canvas><button class="btn green" onclick="downloadCanvas('bgCanvas','background-changed.png')">PNG ডাউনলোড</button>`,
-image:`<h2>📐 ছবি রিসাইজ ও KB</h2><input type="file" id="imgFile" accept="image/*"><div class="row"><label>প্রস্থ <input id="imgW" type="number" value="800" style="width:90px"></label><label>উচ্চতা <input id="imgH" type="number" value="800" style="width:90px"></label><label>ফরম্যাট <select id="imgFmt"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option></select></label><label>মান <input id="imgQuality" type="range" min="20" max="100" value="80"></label><button class="btn" onclick="resizeImage()">রিসাইজ করুন</button></div><canvas id="imgCanvas"></canvas><p id="imgInfo" class="small"></p><button class="btn green" onclick="downloadCanvas('imgCanvas','resized-image.jpg')">ডাউনলোড</button>`,
-pdf:`<h2>📄 PDF Tools</h2><p class="muted">PDF জোড়া লাগাতে একাধিক PDF বাছুন। পৃষ্ঠা আলাদা করতে একটি PDF বেছে পৃষ্ঠার নম্বর দিন।</p><div class="output"><b>PDF জোড়া লাগানো</b><p><input type="file" id="mergeFiles" accept="application/pdf" multiple></p><button class="btn" onclick="mergePDF()">PDF জোড়া দিন</button></div><div class="output"><b>নির্বাচিত পৃষ্ঠা আলাদা করা</b><p><input type="file" id="splitFile" accept="application/pdf"></p><input class="field" id="pages" placeholder="পৃষ্ঠা নম্বর: 1,3,5"><button class="btn" onclick="splitPDF()">নির্বাচিত পৃষ্ঠা ডাউনলোড</button></div><div class="output"><b>PDF থেকে ছবি</b><p><input type="file" id="pdfImageFile" accept="application/pdf"></p><input class="field" id="pdfPage" type="number" min="1" value="1" placeholder="পৃষ্ঠা নম্বর"><button class="btn" onclick="pdfToImage()">পৃষ্ঠা ছবি হিসেবে দেখান</button><canvas id="pdfCanvas"></canvas><button class="btn green" onclick="downloadCanvas('pdfCanvas','pdf-page.png')">ছবি ডাউনলোড</button></div><div class="output"><b>PDF সাইজ কমানো</b><p><input type="file" id="compressFile" accept="application/pdf"></p><label>ছবির মান <input type="range" id="compressQuality" min="30" max="90" value="55"></label><button class="btn" onclick="compressPDF()">কমপ্রেস করুন</button><p class="small">এটি PDF পৃষ্ঠাগুলোকে ছবিতে রূপান্তর করে নতুন PDF বানায়; টেক্সট নির্বাচনযোগ্য থাকবে না।</p></div><p class="small">PDF সুবিধার জন্য pdf-lib ও PDF.js লাইব্রেরি ইন্টারনেট থেকে লোড হয়।</p>`,
-application:`<h2>✍️ বাংলা আবেদনপত্র</h2><label>বরাবর</label><input class="field" id="appTo" value="প্রধান শিক্ষক"><label>প্রতিষ্ঠান</label><input class="field" id="appOrg" placeholder="প্রতিষ্ঠানের নাম"><label>বিষয়</label><input class="field" id="appSubject" placeholder="আবেদনের বিষয়"><label>আবেদনের বিবরণ</label><textarea class="field" id="appBody" placeholder="আপনার আবেদনের কারণ লিখুন"></textarea><label>নাম</label><input class="field" id="appName" placeholder="আপনার নাম"><button class="btn" onclick="makeApplication()">আবেদন তৈরি</button><div class="output" id="appOutput"></div><button class="btn green" onclick="copyText('appOutput')">কপি করুন</button>`,
-poster:`<h2>🎨 পোস্টার ও ব্যানার</h2><label>প্রধান শিরোনাম</label><input class="field" id="posterTitle" value="BIJOY DIGITAL"><label>বর্ণনা</label><input class="field" id="posterSub" value="আপনার ডিজিটাল কাজ এখন আরও সহজ"><label>পেছনের রং</label><input type="color" id="posterColor" value="#123b73"><button class="btn" onclick="drawPoster()">পোস্টার তৈরি</button><canvas id="posterCanvas" width="900" height="500"></canvas><button class="btn green" onclick="downloadCanvas('posterCanvas','bijoy-poster.png')">ডাউনলোড</button>`,
-card:`<h2>💳 ভিজিটিং কার্ড</h2><label>নাম</label><input class="field" id="cardName" placeholder="আপনার নাম"><label>পদবি/প্রতিষ্ঠান</label><input class="field" id="cardRole" placeholder="প্রতিষ্ঠান বা পদবি"><label>মোবাইল</label><input class="field" id="cardPhone" placeholder="মোবাইল নম্বর"><label>ইমেইল</label><input class="field" id="cardEmail" placeholder="ইমেইল"><button class="btn" onclick="drawCard()">কার্ড তৈরি</button><canvas id="cardCanvas" width="900" height="500"></canvas><button class="btn green" onclick="downloadCanvas('cardCanvas','visiting-card.png')">ডাউনলোড</button>`,
-doc:`<h2>📝 অনলাইন ডকুমেন্ট</h2><input class="field" id="docTitle" placeholder="ডকুমেন্টের নাম"><textarea class="field" id="docText" style="min-height:260px" placeholder="এখানে লিখুন..."></textarea><button class="btn green" onclick="downloadText()">TXT ডাউনলোড</button><button class="btn secondary" onclick="copyDoc()">কপি করুন</button>`
-};content.innerHTML=t[name]||'';panel.scrollIntoView({behavior:'smooth',block:'start'});}
-function closeTool(){panel.classList.remove('active')}
-function loadImg(file,cb){if(!file)return alert('আগে একটি ছবি নির্বাচন করুন');let im=new Image();im.onload=()=>cb(im);im.onerror=()=>alert('ছবিটি খোলা যাচ্ছে না');im.src=URL.createObjectURL(file)}
-function downloadCanvas(id,name){let c=document.getElementById(id);if(!c||!c.width)return alert('আগে ছবি তৈরি করুন');let a=document.createElement('a');a.href=c.toDataURL('image/png');a.download=name;a.click()}
-function makePassport(){let f=document.getElementById('passFile').files[0];loadImg(f,im=>{let c=document.getElementById('passCanvas'),x=c.getContext('2d');x.fillStyle=document.getElementById('passBg').value;x.fillRect(0,0,c.width,c.height);let scale=Math.min(390/im.width,500/im.height),w=im.width*scale,h=im.height*scale;x.drawImage(im,(413-w)/2,(531-h)/2,w,h)})}
-function changeBg(){let f=document.getElementById('bgFile').files[0];loadImg(f,im=>{let c=document.getElementById('bgCanvas'),x=c.getContext('2d');c.width=im.width;c.height=im.height;x.drawImage(im,0,0);let d=x.getImageData(0,0,c.width,c.height),v=d.data,h=document.getElementById('removeColor').value,rr=parseInt(h.slice(1,3),16),gg=parseInt(h.slice(3,5),16),bb=parseInt(h.slice(5,7),16),tol=+document.getElementById('tolerance').value,n=document.getElementById('newColor').value,nr=parseInt(n.slice(1,3),16),ng=parseInt(n.slice(3,5),16),nb=parseInt(n.slice(5,7),16);for(let i=0;i<v.length;i+=4){if(Math.hypot(v[i]-rr,v[i+1]-gg,v[i+2]-bb)<tol){v[i]=nr;v[i+1]=ng;v[i+2]=nb}}x.putImageData(d,0,0)})}
-function resizeImage(){let f=document.getElementById('imgFile').files[0];loadImg(f,im=>{let c=document.getElementById('imgCanvas'),w=Math.max(1,+document.getElementById('imgW').value),h=Math.max(1,+document.getElementById('imgH').value);c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);let fmt=document.getElementById('imgFmt').value,q=+document.getElementById('imgQuality').value/100;c.toBlob(b=>document.getElementById('imgInfo').textContent='ফাইল সাইজ: '+(b.size/1024).toFixed(1)+' KB',fmt,q)})}
-function makeApplication(){let s=`বরাবর\n${appTo.value}\n${appOrg.value}\n\nবিষয়: ${appSubject.value}\n\nজনাব,\n${appBody.value}\n\nঅতএব, মহোদয়ের নিকট বিনীত আবেদন, বিষয়টি বিবেচনা করে প্রয়োজনীয় ব্যবস্থা গ্রহণ করবেন।\n\nবিনীত\n${appName.value}\nতারিখ: __________`;document.getElementById('appOutput').textContent=s}
-function copyText(id){navigator.clipboard.writeText(document.getElementById(id).textContent).then(()=>alert('কপি হয়েছে')).catch(()=>alert('কপি করা যায়নি'))}
-function drawPoster(){let c=document.getElementById('posterCanvas'),x=c.getContext('2d');x.fillStyle=posterColor.value;x.fillRect(0,0,c.width,c.height);x.fillStyle='white';x.textAlign='center';x.font='bold 58px sans-serif';x.fillText(posterTitle.value||'BIJOY DIGITAL',450,220);x.font='30px sans-serif';x.fillText(posterSub.value||'',450,290)}
-function drawCard(){let c=document.getElementById('cardCanvas'),x=c.getContext('2d');x.fillStyle='#123b73';x.fillRect(0,0,900,500);x.fillStyle='#fff';x.fillRect(30,30,840,440);x.fillStyle='#123b73';x.fillRect(30,30,22,440);x.fillStyle='#123b73';x.textAlign='left';x.font='bold 48px sans-serif';x.fillText(cardName.value||'আপনার নাম',100,180);x.font='28px sans-serif';x.fillText(cardRole.value||'',100,240);x.font='25px sans-serif';x.fillText('মোবাইল: '+cardPhone.value,100,330);x.fillText('ইমেইল: '+cardEmail.value,100,380)}
-function downloadText(){let txt=docText.value,blob=new Blob([txt],{type:'text/plain;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=(docTitle.value||'document')+'.txt';a.click();URL.revokeObjectURL(a.href)}
-function copyDoc(){navigator.clipboard.writeText(docText.value).then(()=>alert('কপি হয়েছে')).catch(()=>alert('কপি করা যায়নি'))}
-async function pdfLib(){if(!window.PDFLib){await new Promise((ok,no)=>{let s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js';s.onload=ok;s.onerror=no;document.head.appendChild(s)})}return PDFLib}
-async function mergePDF(){try{let files=[...mergeFiles.files];if(files.length<2)return alert('কমপক্ষে ২টি PDF নির্বাচন করুন');let L=await pdfLib(),out=await L.PDFDocument.create();for(let f of files){let src=await L.PDFDocument.load(await f.arrayBuffer()),pages=await out.copyPages(src,src.getPageIndices());pages.forEach(p=>out.addPage(p))}saveBytes(await out.save(),'merged.pdf')}catch(e){alert('PDF জোড়া লাগানো যায়নি। পাসওয়ার্ড দেওয়া PDF হলে কাজ নাও করতে পারে।')}}
-async function splitPDF(){try{let f=splitFile.files[0],nums=pages.value.split(',').map(x=>parseInt(x.trim(),10)-1);if(!f||!pages.value)return alert('PDF ও পৃষ্ঠার নম্বর দিন');let L=await pdfLib(),src=await L.PDFDocument.load(await f.arrayBuffer()),out=await L.PDFDocument.create(),valid=nums.filter(n=>n>=0&&n<src.getPageCount());if(!valid.length)return alert('সঠিক পৃষ্ঠা নম্বর দিন');let ps=await out.copyPages(src,valid);ps.forEach(p=>out.addPage(p));saveBytes(await out.save(),'selected-pages.pdf')}catch(e){alert('PDF আলাদা করা যায়নি')}}
-function saveBytes(bytes,name){let b=new Blob([bytes],{type:'application/pdf'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;a.click();URL.revokeObjectURL(a.href)}
-async function pdfToImage(){try{if(!window.pdfjsLib){await new Promise((ok,no)=>{let s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';s.onload=ok;s.onerror=no;document.head.appendChild(s)})}pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';let f=pdfImageFile.files[0];if(!f)return alert('একটি PDF নির্বাচন করুন');let pdf=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise,p=await pdf.getPage(Math.max(1,+pdfPage.value)),v=p.getViewport({scale:1.5}),c=pdfCanvas;c.width=v.width;c.height=v.height;await p.render({canvasContext:c.getContext('2d'),viewport:v}).promise}catch(e){alert('PDF পৃষ্ঠা খোলা যায়নি')}}
-async function compressPDF(){try{let f=compressFile.files[0];if(!f)return alert('একটি PDF নির্বাচন করুন');if(!window.pdfjsLib){await new Promise((ok,no)=>{let s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';s.onload=ok;s.onerror=no;document.head.appendChild(s)})}pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';let L=await pdfLib(),src=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise,out=await L.PDFDocument.create(),q=+compressQuality.value/100;for(let i=1;i<=src.numPages;i++){let pg=await src.getPage(i),vp=pg.getViewport({scale:1.15}),c=document.createElement('canvas');c.width=vp.width;c.height=vp.height;await pg.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;let blob=await new Promise(r=>c.toBlob(r,'image/jpeg',q)),bytes=new Uint8Array(await blob.arrayBuffer()),jpg=await out.embedJpg(bytes),size=pg.getViewport({scale:1});let page=out.addPage([size.width,size.height]);page.drawImage(jpg,{x:0,y:0,width:size.width,height:size.height})}saveBytes(await out.save(),'compressed.pdf')}catch(e){alert('PDF কমপ্রেস করা যায়নি। ফাইলটি সুরক্ষিত/পাসওয়ার্ডযুক্ত হলে কাজ নাও করতে পারে।')}}
+const toBnDigits = n => String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+function filterTools(){
+  const input = document.getElementById('searchInput');
+  const q = input.value.trim().toLowerCase();
+  const cards = [...document.querySelectorAll('.tool')];
+  let shown = 0;
+  cards.forEach(card => {
+    const match = !q || (card.innerText + ' ' + (card.dataset.search || '')).toLowerCase().includes(q);
+    card.hidden = !match;
+    if (match) shown++;
+  });
+  document.getElementById('emptyState').hidden = shown !== 0;
+  document.getElementById('toolCount').textContent = toBnDigits(shown) + 'টি বিভাগ';
+}
+function resetSearch(){
+  const input = document.getElementById('searchInput');
+  input.value = '';
+  filterTools();
+  input.focus();
+}
+document.getElementById('searchInput').addEventListener('input', filterTools);
 </script>
-</body></html>
+</body>
+</html>
