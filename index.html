@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0f4c5c">
-  <title>BIJOY DIGITAL | AI Digital Suite</title>
+  <title>BIJOY DIGITAL | কম্পিউটার দোকানের ডিজিটাল স্যুট</title>
   <style>
     :root{
       --bg:#f2f6f5;--card:#fff;--ink:#102a2e;--muted:#4f666a;
@@ -21,6 +21,7 @@
     main{max-width:1140px;margin:auto;padding:22px 5% 96px}
     .hero{text-align:center;padding:8px 0 16px}
     h1{margin:6px 0;font-size:clamp(26px,5.5vw,42px);color:#0a333e}
+    .hero p{margin:0 auto 12px;max-width:650px;color:var(--muted);line-height:1.6}
     .search{max-width:560px;margin:12px auto 0;display:flex;gap:8px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:6px}
     .search input{flex:1;min-width:0;border:0;outline:0;padding:10px 12px;font-size:15px}
     .search button{border:0;background:var(--p);color:#fff;border-radius:10px;padding:0 18px;font-weight:700;cursor:pointer}
@@ -38,6 +39,7 @@
     .field{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;margin:5px 0 11px;font-size:14px;font-family:inherit}
     .btn{background:var(--p);color:#fff;border:0;border-radius:10px;padding:10px 15px;font-weight:700;cursor:pointer;margin:4px 6px 4px 0}
     .btn.gold{background:var(--acc)} .btn.sec{background:#e3eeec;color:var(--ink)}
+    .note{background:#eef7f5;border:1px solid #cce3df;color:#14424a;padding:10px 12px;border-radius:10px;font-size:13px;margin-bottom:12px;line-height:1.5}
     .ai-fab{position:fixed;right:16px;bottom:16px;background:var(--acc);color:#fff;border:0;border-radius:999px;padding:13px 18px;font-weight:800;cursor:pointer;z-index:60;box-shadow:0 10px 24px #00000030}
     .ai-box{position:fixed;right:16px;bottom:72px;width:min(370px,93vw);background:#fff;border:1px solid var(--line);border-radius:16px;display:none;flex-direction:column;overflow:hidden;z-index:65;box-shadow:0 16px 40px #00000035}
     .ai-box.open{display:flex}
@@ -65,6 +67,7 @@
 <main>
   <section class="hero">
     <h1>BIJOY DIGITAL — সব কাজ এক ক্লিকে</h1>
+    <p>পাসপোর্ট ছবি, ব্যাকগ্রাউন্ড/ন্যাচারাল ফ্রেম, KB রিসাইজ, প্রত্যয়নপত্র, আবেদনপত্র, অনলাইন ফর্ম, সিভি ও PDF/প্রিন্ট সব এক জায়গায়।</p>
     <div class="search">
       <input id="q" type="search" placeholder="খুঁজুন: পাসপোর্ট, ব্যাকগ্রাউন্ড, প্রত্যয়নপত্র, আবেদনপত্র, ফর্ম, সিভি..." oninput="filterCards()">
       <button type="button" onclick="filterCards()">খুঁজুন</button>
@@ -72,12 +75,12 @@
   </section>
 
   <section class="grid" id="grid">
-    <button class="card" type="button" data-k="passport ছবি" onclick="openTool('passport')">🪪<h3>পাসপোর্ট সাইজ ছবি</h3><p>৪১০×৫১০ + ব্যাকগ্রাউন্ড ও প্রিন্ট।</p><span class="go">ওপেন করুন →</span></button>
-    <button class="card" type="button" data-k="background ব্যাকগ্রাউন্ড" onclick="openTool('bg')">🖼️<h3>ব্যাকগ্রাউন্ড চেঞ্জ</h3><p>ন্যাচারাল টোন ও রঙ বদল।</p><span class="go">ওপেন করুন →</span></button>
-    <button class="card" type="button" data-k="resize kb রিসাইজ" onclick="openTool('resize')">📐<h3>ছবি রিসাইজ ও KB</h3><p>মাপ ও KB কমিয়ে JPG।</p><span class="go">ওপেন করুন →</span></button>
+    <button class="card" type="button" data-k="passport ছবি" onclick="openTool('passport')">🪪<h3>পাসপোর্ট সাইজ ছবি</h3><p>৪১০×৫১০ + ফ্রেম রঙ, জুম ও প্রিন্ট।</p><span class="go">ওপেন করুন →</span></button>
+    <button class="card" type="button" data-k="background ব্যাকগ্রাউন্ড" onclick="openTool('bg')">🖼️<h3>ব্যাকগ্রাউন্ড চেঞ্জ</h3><p>ন্যাচারাল টোন, বর্ডার ও API রিমুভার।</p><span class="go">ওপেন করুন →</span></button>
+    <button class="card" type="button" data-k="resize kb রিসাইজ" onclick="openTool('resize')">📐<h3>ছবি রিসাইজ ও KB</h3><p>সাইজ ও কোয়ালিটি কমিয়ে JPG।</p><span class="go">ওপেন করুন →</span></button>
     <button class="card" type="button" data-k="certificate প্রত্যয়নপত্র" onclick="openTool('cert')">📜<h3>প্রত্যয়নপত্র</h3><p>AI খসড়া + সাথে সাথে প্রিন্ট।</p><span class="go">ওপেন করুন →</span></button>
     <button class="card" type="button" data-k="application আবেদনপত্র" onclick="openTool('app')">✍️<h3>আবেদনপত্র</h3><p>ছুটি/ভর্তি/চাকরি + প্রিন্ট।</p><span class="go">ওপেন করুন →</span></button>
-    <button class="card" type="button" data-k="form অনলাইন ফর্ম" onclick="openTool('form')">📝<h3>অনলাইন ফর্ম</h3><p>আবেদন ফর্ম + প্রিন্ট।</p><span class="go">ওপেন করুন →</span></button>
+    <button class="card" type="button" data-k="form অনলাইন ফর্ম" onclick="openTool('form')">📝<h3>অনলাইন ফর্ম</h3><p>তথ্য পূরণ + প্রিন্ট / TXT।</p><span class="go">ওপেন করুন →</span></button>
     <button class="card" type="button" data-k="cv সিভি বায়োডাটা" onclick="openTool('cv')">📄<h3>সিভি (CV)</h3><p>বায়োডাটা/সিভি + প্রিন্ট।</p><span class="go">ওপেন করুন →</span></button>
     <button class="card" type="button" data-k="doc ডকুমেন্ট pdf" onclick="openTool('doc')">🗂️<h3>ডকুমেন্ট ও PDF</h3><p>TXT নামান বা Save as PDF।</p><span class="go">ওপেন করুন →</span></button>
   </section>
@@ -152,6 +155,7 @@ refreshAuth();
 function photoSuite(mode){
   const w = mode === 'resize' ? 600 : 410, h = mode === 'resize' ? 400 : 510;
   openModal(mode === 'bg' ? 'ব্যাকগ্রাউন্ড চেঞ্জ ও ন্যাচারাল টোন' : mode === 'passport' ? 'পাসপোর্ট সাইজ ছবি (৪১০×৫১০)' : 'ছবি রিসাইজ ও KB', `
+    <div class="note">ঘরের ভেতরের জটিল ছবির পেছন থেকে চুল/দেয়াল নিখুঁতভাবে কাটতে চাইলে নিচের AI রিমুভার লিংক ব্যবহার করুন; এখানে ফ্রেম, রঙ, জুম, ন্যাচারাল টোন ও প্রিন্ট কাজ করবে।</div>
     <input type="file" id="pf" accept="image/*" class="field">
     <label>ফ্রেম/ব্যাকগ্রাউন্ড রঙ</label>
     <select id="pbg" class="field">
@@ -160,12 +164,15 @@ function photoSuite(mode){
       <option value="#15803d">সবুজ</option>
       <option value="#e2e8f0">ন্যাচারাল গ্রে</option>
     </select>
+    <label>জুম (%)</label>
+    <input type="range" id="pzoom" min="75" max="135" value="100" class="field">
     <label>ন্যাচারাল ব্রাইটনেস</label>
     <input type="range" id="pbri" min="85" max="125" value="104" class="field">
     <canvas id="pcv" width="${w}" height="${h}" style="width:230px;border:1px solid #cbd5e1;display:block;margin-bottom:10px"></canvas>
     <div class="no-print">
-      <button class="btn gold" type="button" onclick="dlCanvas()">JPG নামান</button>
+      <button class="btn gold" type="button" onclick="dlCanvas('${mode}')">JPG নামান</button>
       <button class="btn sec" type="button" onclick="window.print()">প্রিন্ট করুন</button>
+      <a class="btn sec" href="https://www.remove.bg/" target="_blank" rel="noopener" style="text-decoration:none;display:inline-block">AI ব্যাকগ্রাউন্ড রিমুভার</a>
     </div>
   `);
   const cv = document.getElementById('pcv'), ctx = cv.getContext('2d');
@@ -176,9 +183,10 @@ function photoSuite(mode){
     ctx.fillRect(0, 0, w, h);
     if (!img) return;
     const bri = document.getElementById('pbri').value;
+    const zoom = Number(document.getElementById('pzoom').value) / 100;
     ctx.filter = `brightness(${bri}%) contrast(105%)`;
     const pad = mode === 'bg' ? 14 : 0;
-    const sc = Math.max((w - pad*2) / img.width, (h - pad*2) / img.height);
+    const sc = Math.max((w - pad*2) / img.width, (h - pad*2) / img.height) * zoom;
     const nw = img.width * sc, nh = img.height * sc;
     ctx.drawImage(img, (w - nw) / 2, (h - nh) / 2, nw, nh);
   };
@@ -188,11 +196,13 @@ function photoSuite(mode){
     const im = new Image(); im.onload = () => { img = im; draw(); }; im.src = URL.createObjectURL(f);
   };
   document.getElementById('pbg').onchange = draw;
+  document.getElementById('pzoom').oninput = draw;
   document.getElementById('pbri').oninput = draw;
 }
-function dlCanvas(){
+function dlCanvas(mode){
   const cv = document.getElementById('pcv');
-  const a = document.createElement('a'); a.href = cv.toDataURL('image/jpeg', 0.88); a.download = 'bijoy-photo.jpg'; a.click();
+  const q = mode === 'resize' ? 0.65 : 0.88;
+  const a = document.createElement('a'); a.href = cv.toDataURL('image/jpeg', q); a.download = `bijoy-${mode}.jpg`; a.click();
 }
 
 function docSuite(key, title){
@@ -205,7 +215,7 @@ function docSuite(key, title){
       <button class="btn sec" type="button" onclick="dlTxt()">TXT নামান</button>
     </div>
   `);
-  addBotMsg(`${title} ওপেন করা হয়েছে। প্রয়োজন হলে চ্যাটে নাম/বিষয় লিখলে আমি পাঠিয়ে দিচ্ছি।`);
+  addBotMsg(`${title} ওপেন করা হয়েছে। প্রয়োজন হলে চ্যাটে নাম বা বিষয় লিখলে আমি খসড়া বদলে দিচ্ছি।`);
 }
 function copyDoc(){ navigator.clipboard?.writeText(document.getElementById('docArea').value); }
 function dlTxt(){
