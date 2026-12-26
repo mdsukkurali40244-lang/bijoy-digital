@@ -3,93 +3,141 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>BIJOY DIGITAL | Free Digital Tools</title>
+  <meta name="theme-color" content="#0f4c5c">
+  <title>BIJOY DIGITAL | AI Digital Suite</title>
   <style>
-    :root{--bg:#f3f7f6;--surface:#fff;--ink:#132a2e;--muted:#52696d;--primary:#0f4c5c;--primary2:#1b7f79;--accent:#d97706;--line:#d5e3e1}
-    *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif;background:var(--bg);color:var(--ink)}
-    header{background:linear-gradient(125deg,#0b3540,var(--primary) 55%,var(--primary2));color:#fff;padding:14px 5%;position:sticky;top:0;z-index:20}
-    .nav{max-width:1120px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+    :root{
+      --bg:#f2f6f5;--card:#fff;--ink:#102a2e;--muted:#4f666a;
+      --p:#0f4c5c;--p2:#1b7f79;--acc:#d97706;--line:#d4e2e0
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif;background:var(--bg);color:var(--ink)}
+    header{background:linear-gradient(125deg,#0a333e,var(--p) 58%,var(--p2));color:#fff;padding:14px 5%;position:sticky;top:0;z-index:30}
+    .nav{max-width:1140px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
     .brand{font-size:20px;font-weight:900}.brand span{color:#fde68a}
-    .pill{border:1px solid #ffffff66;border-radius:999px;padding:6px 12px;font-size:12px;background:transparent;color:#fff;cursor:pointer;font-weight:700}
-    .pill.solid{background:#fbbf24;color:#132a2e;border-color:#fbbf24}
-    main{max-width:1120px;margin:auto;padding:24px 5% 80px}
-    .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
-    .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;text-align:left;cursor:pointer}
-    .card:active{transform:scale(.99)}
-    .modal-backdrop{position:fixed;inset:0;background:#0b222899;display:none;align-items:center;justify-content:center;padding:14px;z-index:60}
-    .modal-backdrop.show{display:flex}
-    .modal{background:#fff;border-radius:18px;width:min(640px,100%);max-height:92vh;overflow:auto;border:1px solid var(--line)}
-    .modal-hd{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;background:var(--primary);color:#fff;position:sticky;top:0}
-    .modal-bd{padding:18px}
-    .field{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;margin:6px 0 12px;font-size:14px}
-    .btn{background:var(--primary);color:#fff;border:0;border-radius:10px;padding:10px 16px;font-weight:700;cursor:pointer;margin:4px 6px 4px 0}
-    .btn.warn{background:var(--accent)}
-    .status{font-size:13px;font-weight:700;color:var(--primary);margin:6px 0 10px}
-    @media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    .nav-r{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+    .pill{border:1px solid #ffffff70;background:transparent;color:#fff;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700;cursor:pointer}
+    .pill.gold{background:#fbbf24;color:#102a2e;border-color:#fbbf24}
+    main{max-width:1140px;margin:auto;padding:22px 5% 96px}
+    .hero{text-align:center;padding:8px 0 16px}
+    h1{margin:6px 0;font-size:clamp(26px,5.5vw,42px);color:#0a333e}
+    .search{max-width:560px;margin:12px auto 0;display:flex;gap:8px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:6px}
+    .search input{flex:1;min-width:0;border:0;outline:0;padding:10px 12px;font-size:15px}
+    .search button{border:0;background:var(--p);color:#fff;border-radius:10px;padding:0 18px;font-weight:700;cursor:pointer}
+    .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-top:16px}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;text-align:left;cursor:pointer;transition:.15s}
+    .card:hover{transform:translateY(-2px);border-color:var(--p2)}
+    .card h3{margin:8px 0 4px;font-size:16px}.card p{margin:0 0 8px;font-size:12.5px;color:var(--muted)}
+    .go{color:var(--acc);font-weight:800;font-size:12.5px}
+    .backdrop{position:fixed;inset:0;background:#09202699;display:none;align-items:center;justify-content:center;padding:12px;z-index:70}
+    .backdrop.show{display:flex}
+    .modal{background:#fff;border-radius:18px;width:min(760px,100%);max-height:92vh;overflow:auto;border:1px solid var(--line)}
+    .m-hd{position:sticky;top:0;background:var(--p);color:#fff;padding:13px 18px;display:flex;justify-content:space-between;align-items:center;z-index:2}
+    .m-hd button{background:0;border:0;color:#fff;font-size:22px;cursor:pointer}
+    .m-bd{padding:18px}
+    .field{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;margin:5px 0 11px;font-size:14px;font-family:inherit}
+    .btn{background:var(--p);color:#fff;border:0;border-radius:10px;padding:10px 15px;font-weight:700;cursor:pointer;margin:4px 6px 4px 0}
+    .btn.gold{background:var(--acc)} .btn.sec{background:#e3eeec;color:var(--ink)}
+    .print-sheet{border:1px solid #cbd5e1;border-radius:12px;padding:22px;background:#fff;line-height:1.8;white-space:pre-wrap;margin-top:10px}
+    .ai-fab{position:fixed;right:16px;bottom:16px;background:var(--acc);color:#fff;border:0;border-radius:999px;padding:13px 18px;font-weight:800;cursor:pointer;z-index:60;box-shadow:0 10px 24px #00000030}
+    .ai-box{position:fixed;right:16px;bottom:72px;width:min(370px,93vw);background:#fff;border:1px solid var(--line);border-radius:16px;display:none;flex-direction:column;overflow:hidden;z-index:65;box-shadow:0 16px 40px #00000035}
+    .ai-box.open{display:flex}
+    .ai-hd{background:#0a333e;color:#fff;padding:12px 14px;display:flex;justify-content:space-between;align-items:center}
+    .ai-msgs{padding:12px;height:230px;overflow:auto;display:flex;flex-direction:column;gap:8px;font-size:13.5px}
+    .msg{padding:9px 12px;border-radius:12px;max-width:88%;white-space:pre-wrap}.bot{background:#e6f3f1;align-self:flex-start}.me{background:var(--p);color:#fff;align-self:flex-end}
+    .ai-form{display:flex;border-top:1px solid var(--line)}.ai-form input{flex:1;border:0;padding:10px;outline:0}.ai-form button{border:0;background:var(--p2);color:#fff;padding:0 14px;font-weight:700;cursor:pointer}
+    @media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
     @media(max-width:480px){.grid{grid-template-columns:1fr}}
+    @media print{header,.hero,.grid,.ai-fab,.ai-box,.m-hd,.no-print{display:none!important}.backdrop{position:static;background:none;display:block;padding:0}.modal{box-shadow:none;border:0;max-height:none}}
   </style>
 </head>
 <body>
 <header>
   <div class="nav">
     <div class="brand">BIJOY <span>DIGITAL</span></div>
-    <div>
+    <div class="nav-r">
       <span class="pill" id="userBadge">অতিথি</span>
       <button class="pill" type="button" id="loginBtn" onclick="openAuth('login')">লগইন</button>
-      <button class="pill solid" type="button" id="signupBtn" onclick="openAuth('signup')">সাইন ইন</button>
+      <button class="pill gold" type="button" onclick="openAuth('signup')">সাইন ইন</button>
     </div>
   </div>
 </header>
+
 <main>
-  <h1 style="text-align:center;color:#0b3540">আপনার ডিজিটাল কাজ, এখন আরও সহজ</h1>
+  <section class="hero">
+    <h1>BIJOY DIGITAL — সব কাজ এক ক্লিকে</h1>
+    <div class="search">
+      <input id="q" type="search" placeholder="খুঁজুন: পাসপোর্ট, ব্যাকগ্রাউন্ড, প্রত্যয়নপত্র, আবেদনপত্র, ফর্ম, সিভি..." oninput="filterCards()">
+      <button type="button" onclick="filterCards()">খুঁজুন</button>
+    </div>
+  </section>
+
   <section class="grid" id="grid">
-    <button class="card" type="button" onclick="openTool('passport')">🪪<h3>পাসপোর্ট সাইজ ছবি</h3><p>৪১০×৫১০ ফ্রেম + ব্যাকগ্রাউন্ড রঙ।</p></button>
-    <button class="card" type="button" onclick="openTool('bg')">🖼️<h3>ব্যাকগ্রাউন্ড পরিবর্তন</h3><p>নীল/সাদা/সবুজ/লাল ব্যাকগ্রাউন্ড।</p></button>
-    <button class="card" type="button" onclick="openTool('resize')">📐<h3>ছবি রিসাইজ ও KB</h3><p>মাপ ও KB কমিয়ে JPG।</p></button>
-    <button class="card" type="button" onclick="openTool('pdf')">📄<h3>PDF Tools</h3><p>প্রিন্ট / Save as PDF।</p></button>
-    <button class="card" type="button" onclick="openTool('app')">✍️<h3>বাংলা আবেদনপত্র</h3><p>খসড়া ও কপি।</p></button>
-    <button class="card" type="button" onclick="openTool('doc')">🗂️<h3>অনলাইন ডকুমেন্ট</h3><p>TXT নামান।</p></button>
+    <button class="card" type="button" data-k="passport ছবি" onclick="openTool('passport')">🪪<h3>পাসপোর্ট সাইজ ছবি</h3><p>৪১০×৫১০ + ব্যাকগ্রাউন্ড রঙ ও প্রিন্ট।</p><span class="go">ওপেন করুন →</span></button>
+    <button class="card" type="button" data-k="background ব্যাকগ্রাউন্ড" onclick="openTool('bg')">🖼️<h3>ব্যাকগ্রাউন্ড চেঞ্জ</h3><p>ন্যাচারাল টোন, রঙ ও API কাট।</p><span class="go">ওপেন করুন →</span></button>
+    <button class="card" type="button" data-k="resize kb রিসাইজ" onclick="openTool('resize')">📐<h3>ছবি রিসাইজ ও KB</h3><p>সাইজ ও KB কমিয়ে JPG।</p><span class="go">ওপেন করুন →</span></button>
+    <button class="card" type="button" data-k="certificate প্রত্যয়নপত্র" onclick="openTool('cert')">📜<h3>প্রত্যয়নপত্র</h3><p>তথ্য দিয়ে সাথে সাথে প্রিন্ট।</p><span class="go">ওপেন করুন →</span></button>
+    <button class="card" type="button" data-k="application আবেদনপত্র" onclick="openTool('app')">✍️<h3>আবেদনপত্র</h3><p>ছুটি/ভর্তি/চাকরির খসড়া ও প্রিন্ট।</p><span class="go">ওপেন করুন →</span></button>
+    <button class="card" type="button" data-k="form অনলাইন ফর্ম" onclick="openTool('form')">📝<h3>অনলাইন ফর্ম</h3><p>আবেদন ফর্ম পূরণ ও প্রিন্ট।</p><span class="go">ওপেন করুন →</span></button>
+    <button class="card" type="button" data-k="cv সিভি বায়োডাটা" onclick="openTool('cv')">📄<h3>সিভি (CV)</h3><p>প্রফেশনাল সিভি তৈরি ও প্রিন্ট।</p><span class="go">ওপেন করুন →</span></button>
+    <button class="card" type="button" data-k="doc ডকুমেন্ট pdf" onclick="openTool('doc')">🗂️<h3>ডকুমেন্ট ও PDF</h3><p>TXT নামান বা Save as PDF।</p><span class="go">ওপেন করুন →</span></button>
   </section>
 </main>
 
-<div class="modal-backdrop" id="backdrop" onclick="if(event.target===this)closeModal()">
+<div class="backdrop" id="backdrop" onclick="if(event.target===this)closeModal()">
   <div class="modal">
-    <div class="modal-hd"><strong id="mTitle">টুল</strong><button type="button" onclick="closeModal()" style="background:0;border:0;color:#fff;font-size:22px;cursor:pointer">✕</button></div>
-    <div class="modal-bd" id="mBody"></div>
+    <div class="m-hd"><strong id="mTitle">টুল</strong><button type="button" onclick="closeModal()">✕</button></div>
+    <div class="m-bd" id="mBody"></div>
   </div>
 </div>
 
+<button class="ai-fab" type="button" onclick="toggleAI()">🤖 BIJOY AI</button>
+<div class="ai-box" id="aiBox">
+  <div class="ai-hd"><strong>BIJOY AI সহায়ক</strong><button type="button" onclick="toggleAI()" style="background:0;border:0;color:#fff;font-size:18px;cursor:pointer">✕</button></div>
+  <div class="ai-msgs" id="aiMsgs"></div>
+  <form class="ai-form" onsubmit="askAI(event)">
+    <input id="aiInput" type="text" placeholder="যেমন: প্রত্যয়নপত্র, সিভি, ছুটির আবেদন..." required>
+    <button type="submit">পাঠান</button>
+  </form>
+</div>
+
 <script>
-function openModal(t, h){
-  document.getElementById('mTitle').textContent = t;
-  document.getElementById('mBody').innerHTML = h;
+const AI_TEMPLATES = {
+  cert: `প্রত্যয়নপত্র\n\nএই মর্মে প্রত্যয়ন করা যাচ্ছে যে, [নাম], পিতা: [পিতার নাম], মাতা: [মাতার নাম], গ্রাম: পাইকারচর, মাধবদী, নরসিংদী—আমাদের পরিচিত। তাঁর চরিত্র ও ব্যবহার সন্তোষজনক। আমি তাঁর সর্বাঙ্গীন মঙ্গল কামনা করি।`,
+  app: `বরাবর,\nপ্রধান শিক্ষক / অধ্যক্ষ মহোদয়,\nবিষয়: ছুটির আবেদন।\n\nমহোদয়,\nসবিনয় নিবেদন এই যে, জরুরি প্রয়োজনে আমি আগামী ৩ দিন উপস্থিত থাকতে পারব না। অতএব ছুটি মঞ্জুর করলে বাধিত থাকব।\n\nবিনীত,\n[নাম]`,
+  cv: `জীবনবৃত্তান্ত (CV)\nনাম: [নাম]\nমোবাইল: 01715728711\nঠিকানা: পাইকারচর, মাধবদী, নরসিংদী\nলক্ষ্য: দক্ষতা ও নিষ্ঠার সাথে দায়িত্ব পালন করা।`,
+  form: `অনলাইন আবেদন ফর্ম\nআবেদনকারীর নাম: [নাম]\nমোবাইল: 01715728711\nস্থায়ী ঠিকানা: মাধবদী, নরসিংদী\nসেবার ধরন: সাধারণ আবেদন`
+};
+
+function openModal(title, html){
+  document.getElementById('mTitle').textContent = title;
+  document.getElementById('mBody').innerHTML = html;
   document.getElementById('backdrop').classList.add('show');
 }
-function closeModal(){
-  document.getElementById('backdrop').classList.remove('show');
+function closeModal(){ document.getElementById('backdrop').classList.remove('show'); }
+
+function filterCards(){
+  const q = document.getElementById('q').value.trim().toLowerCase();
+  [...document.querySelectorAll('#grid .card')].forEach(c => {
+    const ok = !q || (c.textContent + ' ' + c.dataset.k).toLowerCase().includes(q);
+    c.style.display = ok ? '' : 'none';
+  });
 }
 
 function refreshAuth(){
   const s = JSON.parse(localStorage.getItem('bijoy_session') || 'null');
   const b = document.getElementById('userBadge'), l = document.getElementById('loginBtn');
-  if (s) {
-    b.textContent = '👤 ' + s.name;
-    l.textContent = 'লগআউট';
-    l.onclick = () => { localStorage.removeItem('bijoy_session'); refreshAuth(); };
-  } else {
-    b.textContent = 'অতিথি';
-    l.textContent = 'লগইন';
-    l.onclick = () => openAuth('login');
-  }
+  if (s) { b.textContent = '👤 ' + s.name; l.textContent = 'লগআউট'; l.onclick = () => { localStorage.removeItem('bijoy_session'); refreshAuth(); }; }
+  else { b.textContent = 'অতিথি'; l.textContent = 'লগইন'; l.onclick = () => openAuth('login'); }
 }
 function openAuth(mode){
   const isSignup = mode === 'signup';
   openModal(isSignup ? 'সাইন ইন' : 'লগইন', `
     <form onsubmit="saveAuth(event, ${isSignup})">
-      ${isSignup ? '<input class="field" id="an" required placeholder="নাম">' : ''}
+      ${isSignup ? '<input class="field" id="an" required placeholder="আপনার নাম">' : ''}
       <input class="field" id="ai" required placeholder="ইমেইল বা মোবাইল">
       <input class="field" id="ap" type="password" required placeholder="পাসওয়ার্ড">
-      <button class="btn" type="submit">ঠিক আছে</button>
+      <button class="btn" type="submit">${isSignup ? 'অ্যাকাউন্ট খুলুন' : 'লগইন করুন'}</button>
     </form>
   `);
 }
@@ -102,67 +150,95 @@ function saveAuth(e, isSignup){
 }
 refreshAuth();
 
-function photoTool(tool){
-  const w = tool === 'resize' ? 600 : 410;
-  const h = tool === 'resize' ? 400 : 510;
-  openModal(tool === 'bg' ? 'ব্যাকগ্রাউন্ড পরিবর্তন' : tool === 'passport' ? 'পাসপোর্ট সাইজ ছবি (৪১০×৫১০)' : 'ছবি রিসাইজ ও KB', `
-    <input type="file" id="fIn" accept="image/*" class="field">
+function photoSuite(mode){
+  const w = mode === 'resize' ? 600 : 410, h = mode === 'resize' ? 400 : 510;
+  openModal(mode === 'bg' ? 'ব্যাকগ্রাউন্ড চেঞ্জ ও ন্যাচারাল টোন' : mode === 'passport' ? 'পাসপোর্ট সাইজ ছবি (৪১০×৫১০)' : 'ছবি রিসাইজ ও KB', `
+    <input type="file" id="pf" accept="image/*" class="field">
     <label>ব্যাকগ্রাউন্ড রঙ</label>
-    <select id="bgCol" class="field">
+    <select id="pbg" class="field">
       <option value="#1d4ed8">রয়্যাল ব্লু</option>
       <option value="#ffffff">সাদা</option>
       <option value="#15803d">সবুজ</option>
-      <option value="#dc2626">লাল</option>
+      <option value="#e2e8f0">ন্যাচারাল গ্রে</option>
     </select>
-    <label>ছবির জুম/মাপ (%)</label>
-    <input type="range" id="zoomR" min="70" max="140" value="100" class="field">
-    <div class="status" id="st">ছবি নির্বাচন করুন</div>
-    <canvas id="cv" width="${w}" height="${h}" style="width:230px;border:1px solid #cbd5e1;display:block;margin-bottom:10px"></canvas>
-    <button class="btn warn" type="button" onclick="dlPhoto('${tool}')">JPG ডাউনলোড</button>
+    <label>ন্যাচারাল ব্রাইটনেস / কন্ট্রাস্ট</label>
+    <input type="range" id="pbri" min="85" max="125" value="104" class="field">
+    <canvas id="pcv" width="${w}" height="${h}" style="width:230px;border:1px solid #cbd5e1;display:block;margin-bottom:10px"></canvas>
+    <div class="no-print">
+      <button class="btn gold" type="button" onclick="dlCanvas()">JPG নামান</button>
+      <button class="btn sec" type="button" onclick="window.print()">প্রিন্ট করুন</button>
+    </div>
   `);
-
-  const cv = document.getElementById('cv'), ctx = cv.getContext('2d'), st = document.getElementById('st');
+  const cv = document.getElementById('pcv'), ctx = cv.getContext('2d');
   let img = null;
-
-  function draw(){
-    const bg = document.getElementById('bgCol').value;
-    const zoom = Number(document.getElementById('zoomR').value) / 100;
-    ctx.fillStyle = bg;
+  const draw = () => {
+    ctx.filter = 'none';
+    ctx.fillStyle = document.getElementById('pbg').value;
     ctx.fillRect(0, 0, w, h);
     if (!img) return;
-    const sc = Math.max(w / img.width, h / img.height) * zoom;
+    const bri = document.getElementById('pbri').value;
+    ctx.filter = `brightness(${bri}%) contrast(105%)`;
+    const sc = Math.max(w / img.width, h / img.height);
     const nw = img.width * sc, nh = img.height * sc;
-    ctx.drawImage(img, (w - nw)/2, (h - nh)/2, nw, nh);
-  }
-  draw();
-
-  document.getElementById('fIn').onchange = e => {
-    const f = e.target.files?.[0]; if (!f) return;
-    const im = new Image();
-    im.onload = () => { img = im; draw(); st.textContent = 'ছবি সেট হয়েছে। রঙ বা জুম বদলে ডাউনলোড করুন।'; };
-    im.src = URL.createObjectURL(f);
+    ctx.drawImage(img, (w - nw) / 2, (h - nh) / 2, nw, nh);
   };
-  document.getElementById('bgCol').onchange = draw;
-  document.getElementById('zoomR').oninput = draw;
+  draw();
+  document.getElementById('pf').onchange = e => {
+    const f = e.target.files?.[0]; if (!f) return;
+    const im = new Image(); im.onload = () => { img = im; draw(); }; im.src = URL.createObjectURL(f);
+  };
+  document.getElementById('pbg').onchange = draw;
+  document.getElementById('pbri').oninput = draw;
+}
+function dlCanvas(){
+  const cv = document.getElementById('pcv');
+  const a = document.createElement('a'); a.href = cv.toDataURL('image/jpeg', 0.88); a.download = 'bijoy-photo.jpg'; a.click();
 }
 
-function dlPhoto(tool){
-  const cv = document.getElementById('cv');
-  const a = document.createElement('a');
-  a.href = cv.toDataURL('image/jpeg', 0.88);
-  a.download = `bijoy-${tool}.jpg`;
-  a.click();
+function docSuite(key, title){
+  const tpl = AI_TEMPLATES[key] || AI_TEMPLATES.form;
+  openModal(title, `
+    <textarea class="field" id="docArea" rows="9">${tpl}</textarea>
+    <div class="no-print">
+      <button class="btn gold" type="button" onclick="window.print()">সাথে সাথে প্রিন্ট / PDF</button>
+      <button class="btn" type="button" onclick="copyDoc()">কপি করুন</button>
+      <button class="btn sec" type="button" onclick="dlTxt()">TXT নামান</button>
+    </div>
+  `);
+  addBotMsg(`${title} ওপেন করা হয়েছে। প্রয়োজন হলে চ্যাটে নাম/বিষয় লিখলে আমি বদলে দিচ্ছি।`);
 }
-
-function openTool(t){
-  if (['passport','bg','resize'].includes(t)) return photoTool(t);
-  if (t === 'pdf') return openModal('PDF Tools', '<textarea class="field" rows="6" placeholder="লেখা লিখুন..."></textarea><button class="btn" onclick="window.print()">Save as PDF</button>');
-  if (t === 'app') return openModal('বাংলা আবেদনপত্র', '<textarea class="field" id="at" rows="6">বরাবর,\nঅধ্যক্ষ মহোদয়,\nবিষয়: ছুটির আবেদন।</textarea><button class="btn" onclick="navigator.clipboard?.writeText(document.getElementById(\'at\').value)">কপি</button><button class="btn" onclick="window.print()">প্রিন্ট</button>');
-  openModal('অনলাইন ডকুমেন্ট', '<textarea class="field" id="dt" rows="6"></textarea><button class="btn" onclick="dlTxt()">TXT নামান</button>');
-}
+function copyDoc(){ navigator.clipboard?.writeText(document.getElementById('docArea').value); }
 function dlTxt(){
-  const b = new Blob([document.getElementById('dt').value], {type:'text/plain;charset=utf-8'});
-  const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'doc.txt'; a.click();
+  const b = new Blob([document.getElementById('docArea').value], {type:'text/plain;charset=utf-8'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'bijoy-digital.txt'; a.click();
+}
+
+function openTool(tool){
+  if (['passport','bg','resize'].includes(tool)) return photoSuite(tool);
+  if (tool === 'cert') return docSuite('cert', 'প্রত্যয়নপত্র');
+  if (tool === 'app') return docSuite('app', 'বাংলা আবেদনপত্র');
+  if (tool === 'cv') return docSuite('cv', 'সিভি (CV) জেনারেটর');
+  if (tool === 'form') return docSuite('form', 'অনলাইন ফর্ম');
+  return docSuite('app', 'ডকুমেন্ট ও PDF');
+}
+
+const aiBox = document.getElementById('aiBox'), aiMsgs = document.getElementById('aiMsgs');
+function addBotMsg(t){ const d = document.createElement('div'); d.className = 'msg bot'; d.textContent = t; aiMsgs.appendChild(d); aiMsgs.scrollTop = aiMsgs.scrollHeight; }
+function addMeMsg(t){ const d = document.createElement('div'); d.className = 'msg me'; d.textContent = t; aiMsgs.appendChild(d); aiMsgs.scrollTop = aiMsgs.scrollHeight; }
+function toggleAI(){ aiBox.classList.toggle('open'); }
+addBotMsg('আসসালামু আলাইকুম! আমি BIJOY AI। যেকোনো কার্ডে চাপুন, আমি খসড়া পাঠিয়ে দিচ্ছি।');
+
+function askAI(e){
+  e.preventDefault();
+  const inp = document.getElementById('aiInput'), q = inp.value.trim(); if (!q) return;
+  addMeMsg(q); inp.value = '';
+  let key = 'app', title = 'বাংলা আবেদনপত্র';
+  if (q.includes('প্রত্যয়ন')) { key = 'cert'; title = 'প্রত্যয়নপত্র'; }
+  else if (q.includes('সিভি') || q.includes('cv')) { key = 'cv'; title = 'সিভি (CV)'; }
+  else if (q.includes('ফর্ম')) { key = 'form'; title = 'অনলাইন ফর্ম'; }
+  const area = document.getElementById('docArea');
+  if (area) { area.value = AI_TEMPLATES[key] + '\n\nঅনুরোধ: ' + q; addBotMsg('খসড়া আপডেট করা হয়েছে। এখন প্রিন্ট দিতে পারেন।'); }
+  else { docSuite(key, title); }
 }
 </script>
 </body>
