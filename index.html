@@ -1,150 +1,445 @@
-Export default async function handler(req, res) {
-  if (req.method !== "POST") {
-    return res.status(405).json({
-      error: "শুধু POST অনুরোধ গ্রহণযোগ্য"
-    });
-  }
 
-  const apiKey = process.env.OPENAI_API_KEY;
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f4c5c">
+<title>BIJOY DIGITAL | AI Digital Suite</title>
 
-  if (!apiKey) {
-    return res.status(500).json({
-      error: "AI API Key সেট করা হয়নি"
-    });
-  }
+<style>
+:root{
+--p:#0f4c5c;
+--p2:#1b7f79;
+--gold:#d97706;
+--bg:#f2f6f5;
+--ink:#102a2e;
+--line:#d4e2e0;
+}
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family:system-ui,"Noto Sans Bengali",sans-serif;
+background:var(--bg);
+color:var(--ink);
+}
+header{
+background:linear-gradient(125deg,#092e37,var(--p),var(--p2));
+color:white;padding:14px 5%;
+position:sticky;top:0;z-index:10;
+}
+.nav{
+max-width:1100px;margin:auto;
+display:flex;justify-content:space-between;
+align-items:center;gap:10px;flex-wrap:wrap;
+}
+.brand{font-size:21px;font-weight:900}
+.brand span{color:#fde68a}
+button{cursor:pointer;font-family:inherit}
+.pill{
+border:1px solid #ffffff80;background:transparent;
+color:white;border-radius:20px;padding:7px 12px;
+}
+.gold{background:#fbbf24;color:#102a2e;border:0}
+main{max-width:1100px;margin:auto;padding:20px 5% 100px}
+.hero{text-align:center;padding:20px 0}
+h1{color:#0a333e;font-size:clamp(25px,5vw,40px)}
+.search{
+display:flex;max-width:570px;margin:15px auto;
+background:white;border:1px solid var(--line);
+border-radius:12px;padding:5px;
+}
+.search input{flex:1;min-width:0;border:0;padding:10px;outline:0}
+.search button,.btn{
+background:var(--p);color:white;border:0;
+padding:10px 15px;border-radius:9px;font-weight:bold;
+}
+.grid{
+display:grid;grid-template-columns:repeat(4,1fr);
+gap:13px;margin-top:20px;
+}
+.card{
+background:white;border:1px solid var(--line);
+border-radius:15px;padding:16px;text-align:left;
+color:var(--ink);min-height:140px;
+}
+.card:hover{border-color:var(--p2);transform:translateY(-2px)}
+.card h3{font-size:15px;margin:9px 0 5px}
+.card p{font-size:12px;color:#53676b;margin:0}
+.go{color:var(--gold);font-weight:bold;font-size:12px}
+.backdrop{
+position:fixed;inset:0;background:#092026aa;
+display:none;align-items:center;justify-content:center;
+padding:12px;z-index:20;
+}
+.backdrop.show{display:flex}
+.modal{
+background:white;border-radius:16px;width:min(760px,100%);
+max-height:92vh;overflow:auto;
+}
+.m-hd{
+background:var(--p);color:white;padding:13px 17px;
+display:flex;justify-content:space-between;
+position:sticky;top:0;z-index:2;
+}
+.m-hd button{background:none;border:0;color:white;font-size:22px}
+.m-bd{padding:17px}
+.field{
+width:100%;padding:11px;border:1px solid var(--line);
+border-radius:9px;margin:6px 0 12px;font:inherit;
+}
+.btn.gold{background:var(--gold);color:white}
+.btn.sec{background:#e4efed;color:var(--ink)}
+.ai-fab{
+position:fixed;right:15px;bottom:15px;
+background:var(--gold);color:white;border:0;
+border-radius:30px;padding:13px 18px;
+font-weight:bold;z-index:30;
+}
+.ai-box{
+position:fixed;right:12px;bottom:72px;
+width:min(370px,94vw);background:white;
+border:1px solid var(--line);border-radius:15px;
+display:none;flex-direction:column;overflow:hidden;z-index:31;
+}
+.ai-box.open{display:flex}
+.ai-hd{
+background:#0a333e;color:white;padding:12px;
+display:flex;justify-content:space-between;
+}
+.ai-hd button{background:none;border:0;color:white;font-size:19px}
+.ai-msgs{
+height:270px;overflow:auto;padding:12px;
+display:flex;flex-direction:column;gap:9px;font-size:14px;
+}
+.msg{padding:10px 12px;border-radius:12px;max-width:90%;white-space:pre-wrap}
+.bot{background:#e6f3f1;align-self:flex-start}
+.me{background:var(--p);color:white;align-self:flex-end}
+.ai-form{display:flex;border-top:1px solid var(--line)}
+.ai-form input{flex:1;min-width:0;border:0;padding:12px;outline:0}
+.ai-form button{background:var(--p2);color:white;border:0;padding:0 15px}
+canvas{max-width:100%;height:auto;border:1px solid #ddd;margin:10px 0}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.grid{grid-template-columns:1fr}}
+@media print{
+header,.hero,.grid,.ai-fab,.ai-box,.m-hd,.no-print{display:none!important}
+.backdrop{position:static;display:block;background:none;padding:0}
+.modal{max-height:none}
+}
+</style>
+</head>
 
-  try {
-    const messages = req.body?.messages;
+<body>
+<header>
+<div class="nav">
+<div class="brand">BIJOY <span>DIGITAL</span></div>
+<div>
+<span class="pill" id="userBadge">অতিথি</span>
+<button class="pill" id="loginBtn" onclick="openAuth('login')">লগইন</button>
+<button class="pill gold" onclick="openAuth('signup')">সাইন আপ</button>
+</div>
+</div>
+</header>
 
-    if (!Array.isArray(messages) || messages.length === 0) {
-      return res.status(400).json({
-        error: "আপনার প্রশ্ন লিখুন"
-      });
-    }
+<main>
+<section class="hero">
+<h1>BIJOY DIGITAL</h1>
+<p>আপনার সকল ডিজিটাল সেবা এখন এক জায়গায়</p>
+<div class="search">
+<input id="q" placeholder="সার্ভিস খুঁজুন..." oninput="filterCards()">
+<button onclick="filterCards()">খুঁজুন</button>
+</div>
+</section>
 
-    if (messages.length > 30) {
-      return res.status(400).json({
-        error: "অনেক বেশি মেসেজ পাঠানো হয়েছে"
-      });
-    }
+<section class="grid" id="grid">
+<button class="card" data-k="passport ছবি" onclick="openTool('passport')">
+🪪<h3>পাসপোর্ট সাইজ ছবি</h3><p>৪১০ × ৫১০ ছবি তৈরি ও প্রিন্ট</p><span class="go">ওপেন করুন →</span>
+</button>
+<button class="card" data-k="background" onclick="openTool('bg')">
+🖼️<h3>ব্যাকগ্রাউন্ড চেঞ্জ</h3><p>ছবির পেছনে রঙ পরিবর্তন</p><span class="go">ওপেন করুন →</span>
+</button>
+<button class="card" data-k="resize kb" onclick="openTool('resize')">
+📐<h3>ছবি রিসাইজ ও KB</h3><p>ছবির মাপ ও ফাইল সাইজ পরিবর্তন</p><span class="go">ওপেন করুন →</span>
+</button>
+<button class="card" data-k="certificate প্রত্যয়ন" onclick="openTool('cert')">
+📜<h3>প্রত্যয়নপত্র</h3><p>প্রত্যয়নপত্রের খসড়া তৈরি</p><span class="go">ওপেন করুন →</span>
+</button>
+<button class="card" data-k="application আবেদন" onclick="openTool('app')">
+✍️<h3>আবেদনপত্র</h3><p>বিভিন্ন ধরনের আবেদন তৈরি</p><span class="go">ওপেন করুন →</span>
+</button>
+<button class="card" data-k="form ফর্ম" onclick="openTool('form')">
+📝<h3>অনলাইন ফর্ম</h3><p>সাধারণ আবেদন ফর্ম তৈরি</p><span class="go">ওপেন করুন →</span>
+</button>
+<button class="card" data-k="cv biodata" onclick="openTool('cv')">
+📄<h3>CV ও বায়োডাটা</h3><p>জীবনবৃত্তান্ত তৈরি</p><span class="go">ওপেন করুন →</span>
+</button>
+<button class="card" data-k="pdf document" onclick="openTool('doc')">
+🗂️<h3>ডকুমেন্ট ও PDF</h3><p>লেখা সংরক্ষণ ও প্রিন্ট</p><span class="go">ওপেন করুন →</span>
+</button>
+</section>
+</main>
 
-    const safeMessages = messages.slice(-12).map(m => ({
-      role: m.role === "assistant" ? "assistant" : "user",
-      content: String(m.content || "").slice(0, 4000)
-    }));
+<div class="backdrop" id="backdrop" onclick="if(event.target===this)closeModal()">
+<div class="modal">
+<div class="m-hd">
+<strong id="mTitle">সার্ভিস</strong>
+<button onclick="closeModal()">✕</button>
+</div>
+<div class="m-bd" id="mBody"></div>
+</div>
+</div>
 
-    const response = await fetch(
-      "https://api.openai.com/v1/responses",
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "Authorization": `Bearer ${apiKey}`
-        },
-        body: JSON.stringify({
-          model: "gpt-6-luna",
-          instructions: `
-তুমি BIJOY DIGITAL-এর AI সহকারী।
+<button class="ai-fab" onclick="toggleAI()">🤖 BIJOY AI</button>
+<div class="ai-box" id="aiBox">
+<div class="ai-hd">
+<strong>BIJOY AI সহকারী</strong>
+<button onclick="toggleAI()">✕</button>
+</div>
+<div class="ai-msgs" id="aiMsgs"></div>
+<form class="ai-form" onsubmit="askAI(event)">
+<input id="aiInput" placeholder="আপনার প্রশ্ন লিখুন..." required>
+<button type="submit">পাঠান</button>
+</form>
+</div>
 
-তোমার কাজ:
-১. বাংলায় সুন্দরভাবে উত্তর দেওয়া।
-২. বাংলা ও ইংরেজি অনুবাদ করা।
-৩. আবেদনপত্র তৈরি করা।
-৪. প্রত্যয়নপত্রের খসড়া তৈরি করা।
-৫. CV ও বায়োডাটা তৈরি করা।
-৬. লেখার ভুল সংশোধন করা।
-৭. শিক্ষামূলক প্রশ্নের উত্তর দেওয়া।
-৮. ডিজিটাল সেবা সম্পর্কে সাহায্য করা।
+<script>
+const $ = id => document.getElementById(id);
 
-নির্দেশনা:
-- ব্যবহারকারীর ভাষায় উত্তর দেবে।
-- প্রয়োজন হলে তথ্য জানতে চাইবে।
-- কোনো তথ্য বানিয়ে লিখবে না।
-- ভদ্র ও সহজ ভাষায় উত্তর দেবে।
-- সরকারি কাগজের খসড়াকে সরকারি অনুমোদিত
-  দলিল হিসেবে উপস্থাপন করবে না।
-          `,
-          input: safeMessages,
-          max_output_tokens: 1200
-        })
-      }
-    );
+function openModal(title,html){
+$("mTitle").textContent=title;
+$("mBody").innerHTML=html;
+$("backdrop").classList.add("show");
+}
+function closeModal(){$("backdrop").classList.remove("show")}
 
-    const data = await response.json();
-
-    if (!response.ok) {
-      console.error("OpenAI error:", data);
-
-      return res.status(502).json({
-        error: "AI সার্ভিসে সমস্যা হয়েছে। পরে আবার চেষ্টা করুন।"
-      });
-    }
-
-    return res.status(200).json({
-      reply: data.output_text || "কোনো উত্তর পাওয়া যায়নি।"
-    });
-
-  } catch (error) {
-    console.error("Server error:", error);
-
-    return res.status(500).json({
-      error: "সার্ভারে সমস্যা হয়েছে।"
-    });
-  }
+function filterCards(){
+const q=$("q").value.toLowerCase().trim();
+document.querySelectorAll(".card").forEach(c=>{
+c.style.display=(c.textContent+" "+c.dataset.k).toLowerCase().includes(q)?"":"none";
+});
 }
 
-.env
-.env.local
-node_modules/
-.vercel/
-
-{
-  "name": "bijoy-digital",
-  "version": "1.0.0",
-  "private": true,
-  "type": "module",
-  "scripts": {
-    "start": "vercel dev"
-  }
+function refreshAuth(){
+const s=JSON.parse(localStorage.getItem("bijoy_session")||"null");
+$("userBadge").textContent=s?"👤 "+s.name:"অতিথি";
+$("loginBtn").textContent=s?"লগআউট":"লগইন";
+$("loginBtn").onclick=()=>{
+if(s){localStorage.removeItem("bijoy_session");refreshAuth()}
+else openAuth("login");
+};
 }
+function openAuth(mode){
+const signup=mode==="signup";
+openModal(signup?"সাইন আপ":"লগইন",`
+<form onsubmit="saveAuth(event,${signup})">
+${signup?'<input class="field" id="an" placeholder="আপনার নাম" required>':""}
+<input class="field" id="ai" placeholder="ইমেইল বা মোবাইল" required>
+<input class="field" id="ap" type="password" placeholder="পাসওয়ার্ড" required>
+<button class="btn" type="submit">${signup?"অ্যাকাউন্ট খুলুন":"লগইন করুন"}</button>
+</form>
+<p>এটি শুধু ডেমো লগইন। প্রকৃত অ্যাকাউন্টের জন্য নিরাপদ Authentication সার্ভার লাগবে।</p>
+`);
+}
+function saveAuth(e,signup){
+e.preventDefault();
+const id=$("ai").value.trim();
+const name=signup?$("an").value.trim():id;
+localStorage.setItem("bijoy_session",JSON.stringify({name,id}));
+refreshAuth();closeModal();
+}
+refreshAuth();
+
+const templates={
+cert:`প্রত্যয়নপত্র
+
+এই মর্মে প্রত্যয়ন করা যাচ্ছে যে,
+নাম: [নাম]
+পিতা: [পিতার নাম]
+মাতা: [মাতার নাম]
+ঠিকানা: [ঠিকানা]
+
+তাঁর পরিচয় ও প্রদত্ত তথ্য যাচাই সাপেক্ষে এই খসড়া প্রস্তুত করা হলো।
+
+স্বাক্ষর:
+তারিখ:`,
+app:`বরাবর,
+প্রধান শিক্ষক / দায়িত্বপ্রাপ্ত কর্মকর্তা
+
+বিষয়: ছুটির জন্য আবেদন।
+
+মহোদয়,
+বিনীত নিবেদন এই যে, ব্যক্তিগত প্রয়োজনে আমি ছুটির আবেদন করছি। অতএব আমার আবেদনটি বিবেচনা করে ছুটি মঞ্জুর করার অনুরোধ জানাচ্ছি।
+
+বিনীত,
+নাম:
+তারিখ:`,
+cv:`জীবনবৃত্তান্ত (CV)
+
+নাম:
+পিতার নাম:
+মাতার নাম:
+জন্ম তারিখ:
+মোবাইল:
+ইমেইল:
+ঠিকানা:
+
+শিক্ষাগত যোগ্যতা:
+দক্ষতা:
+অভিজ্ঞতা:
+
+স্বাক্ষর:`,
+form:`আবেদন ফর্ম
+
+আবেদনকারীর নাম:
+পিতার নাম:
+মাতার নাম:
+মোবাইল:
+ঠিকানা:
+আবেদনের বিষয়:
+তারিখ:`,
+doc:`BIJOY DIGITAL
+
+ডকুমেন্টের শিরোনাম:
+
+এখানে আপনার লেখা লিখুন।
+
+তারিখ:
+`
+};
+
+function docSuite(key,title){
+openModal(title,`
+<textarea class="field" id="docArea" rows="13">${templates[key]||templates.doc}</textarea>
+<div class="no-print">
+<button class="btn gold" onclick="window.print()">প্রিন্ট / PDF</button>
+<button class="btn" onclick="copyDoc()">কপি করুন</button>
+<button class="btn sec" onclick="downloadTxt()">TXT ডাউনলোড</button>
+</div>
+`);
+}
+function copyDoc(){
+navigator.clipboard?.writeText($("docArea").value).then(()=>alert("কপি হয়েছে"));
+}
+function downloadTxt(){
+const b=new Blob([$("docArea").value],{type:"text/plain;charset=utf-8"});
+const a=document.createElement("a");
+a.href=URL.createObjectURL(b);
+a.download="bijoy-document.txt";
+a.click();
+URL.revokeObjectURL(a.href);
+}
+
+function photoSuite(mode){
+const w=mode==="resize"?600:410;
+const h=mode==="resize"?400:510;
+openModal(mode==="passport"?"পাসপোর্ট ছবি":mode==="bg"?"ব্যাকগ্রাউন্ড পরিবর্তন":"ছবি রিসাইজ",`
+<label>ছবি নির্বাচন করুন</label>
+<input class="field" type="file" id="pf" accept="image/*">
+<label>ব্যাকগ্রাউন্ড রঙ</label>
+<select class="field" id="pbg">
+<option value="#1d4ed8">নীল</option>
+<option value="#ffffff">সাদা</option>
+<option value="#15803d">সবুজ</option>
+<option value="#e2e8f0">ধূসর</option>
+</select>
+<label>ব্রাইটনেস</label>
+<input class="field" type="range" id="pbri" min="85" max="125" value="104">
+<label>JPG সর্বোচ্চ ফাইল সাইজ (KB)</label>
+<input class="field" id="maxKB" type="number" min="10" max="5000" value="200">
+<canvas id="pcv" width="${w}" height="${h}"></canvas>
+<div class="no-print">
+<button class="btn gold" onclick="dlCanvas()">JPG ডাউনলোড</button>
+<button class="btn sec" onclick="window.print()">প্রিন্ট</button>
+</div>
+<p>নোট: এই টুল রঙ বসায়; স্বয়ংক্রিয়ভাবে ব্যক্তিকে ব্যাকগ্রাউন্ড থেকে আলাদা করে না।</p>
+`);
+const cv=$("pcv"),ctx=cv.getContext("2d");
+let img=null;
+function draw(){
+ctx.filter="none";
+ctx.fillStyle=$("pbg").value;
+ctx.fillRect(0,0,w,h);
+if(!img)return;
+const scale=Math.max(w/img.width,h/img.height);
+const nw=img.width*scale,nh=img.height*scale;
+ctx.filter=`brightness(${$("pbri").value}%) contrast(105%)`;
+ctx.drawImage(img,(w-nw)/2,(h-nh)/2,nw,nh);
+ctx.filter="none";
+}
+$("pf").onchange=e=>{
+const f=e.target.files[0];if(!f)return;
+if(!f.type.startsWith("image/"))return alert("সঠিক ছবি নির্বাচন করুন");
+const url=URL.createObjectURL(f);
+const im=new Image();
+im.onload=()=>{img=im;draw();URL.revokeObjectURL(url)};
+im.src=url;
+};
+$("pbg").onchange=draw;
+$("pbri").oninput=draw;
+draw();
+}
+async function dlCanvas(){
+const cv=$("pcv");
+let kb=Math.max(10,Math.min(5000,Number($("maxKB").value)||200));
+let quality=.9,blob;
+for(let i=0;i<12;i++){
+blob=await new Promise(resolve=>cv.toBlob(resolve,"image/jpeg",quality));
+if(!blob||blob.size<=kb*1024)break;
+quality-=.07;
+}
+if(!blob)return alert("ছবি তৈরি করা যায়নি");
+const url=URL.createObjectURL(blob);
+const a=document.createElement("a");
+a.href=url;a.download="bijoy-photo.jpg";a.click();
+setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+
+function openTool(tool){
+if(tool==="passport"||tool==="bg"||tool==="resize")return photoSuite(tool);
+const names={cert:"প্রত্যয়নপত্র",app:"আবেদনপত্র",cv:"CV ও বায়োডাটা",form:"অনলাইন ফর্ম",doc:"ডকুমেন্ট ও PDF"};
+docSuite(tool,names[tool]||"ডকুমেন্ট");
+}
+
+const aiHistory=[];
+function addMsg(text,type){
+const d=document.createElement("div");
+d.className="msg "+type;
+d.textContent=text;
+$("aiMsgs").appendChild(d);
+$("aiMsgs").scrollTop=$("aiMsgs").scrollHeight;
+}
+function toggleAI(){$("aiBox").classList.toggle("open")}
+addMsg("আসসালামু আলাইকুম! আমি BIJOY AI। কীভাবে সাহায্য করতে পারি?","bot");
 
 async function askAI(e){
-  e.preventDefault();
-
-  const input = document.getElementById("aiInput");
-  const q = input.value.trim();
-  if(!q) return;
-
-  input.value = "";
-  addMsg(q,"me");
-
-  aiHistory.push({role:"user",content:q});
-
-  const button = document.querySelector(".ai-form button");
-  button.disabled = true;
-  button.textContent = "অপেক্ষা...";
-
-  try {
-    const r = await fetch("/api/chat", {
-      method:"POST",
-      headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({messages:aiHistory})
-    });
-
-    const data = await r.json();
-
-    if(!r.ok) throw new Error(data.error || "AI সংযোগে সমস্যা");
-
-    const reply = data.reply || "উত্তর পাওয়া যায়নি";
-
-    aiHistory.push({role:"assistant",content:reply});
-    addMsg(reply,"bot");
-
-  } catch(err) {
-    aiHistory.pop();
-    addMsg("দুঃখিত: "+err.message,"bot");
-  } finally {
-    button.disabled = false;
-    button.textContent = "পাঠান";
-  }
+e.preventDefault();
+const input=$("aiInput");
+const q=input.value.trim();
+if(!q)return;
+input.value="";
+addMsg(q,"me");
+aiHistory.push({role:"user",content:q});
+const button=document.querySelector(".ai-form button");
+button.disabled=true;button.textContent="অপেক্ষা...";
+try{
+const r=await fetch("/api/chat",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({messages:aiHistory})
+});
+const data=await r.json();
+if(!r.ok)throw new Error(data.error||"AI সংযোগে সমস্যা");
+const reply=data.reply||"কোনো উত্তর পাওয়া যায়নি";
+aiHistory.push({role:"assistant",content:reply});
+addMsg(reply,"bot");
+}catch(err){
+addMsg("সমস্যা: "+err.message,"bot");
+aiHistory.pop();
+}catchDummy{}
+finally{
+button.disabled=false;button.textContent="পাঠান";
 }
+}
+</script>
+</body>
+</html>
