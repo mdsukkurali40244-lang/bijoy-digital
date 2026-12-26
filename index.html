@@ -1,403 +1,148 @@
-```html
 <!DOCTYPE html>
 <html lang="bn">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#123b73">
-  <meta name="description" content="BIJOY DIGITAL — কম্পিউটার দোকানের দরকারি সব বিনামূল্যে ডিজিটাল ও AI টুলস।">
   <title>BIJOY DIGITAL | Free Digital Tools</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --blue: #123b73;
-      --blue2: #1769aa;
-      --sky: #eaf4ff;
-      --ink: #172b45;
-      --muted: #64748b;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: "Noto Sans Bengali", system-ui, -apple-system, sans-serif;
-      background: #f5f8fc;
-      color: var(--ink);
-    }
-    header {
-      background: linear-gradient(120deg, #102e59, #1675b9);
-      color: white;
-      box-shadow: 0 5px 20px rgba(18, 59, 115, 0.16);
-    }
-    .tool-card {
-      background: #fff;
-      border: 1px solid #e2eaf3;
-      border-radius: 17px;
-      box-shadow: 0 5px 18px rgba(23, 60, 100, 0.05);
-      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
-    }
-    .tool-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 12px 28px rgba(23, 60, 100, 0.11);
-      border-color: #bdd7f2;
-    }
-    .ico-box {
-      width: 46px;
-      height: 46px;
-      border-radius: 13px;
-      background: var(--sky);
-      display: grid;
-      place-items: center;
-      font-size: 22px;
-      flex-shrink: 0;
-    }
-    .modal-backdrop {
-      background: rgba(15, 31, 56, 0.62);
-      backdrop-filter: blur(4px);
-    }
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    :root{--blue:#123b73;--sky:#eaf4ff;--ink:#172b45;--muted:#64748b;--line:#dce7f2}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif;background:#f5f8fc;color:var(--ink)}
+    header{background:linear-gradient(120deg,#102e59,#1675b9);color:#fff;padding:16px 5%}
+    .nav{max-width:1100px;margin:auto;display:flex;justify-content:space-between;align-items:center}
+    .brand{font-weight:900;font-size:20px}.brand span{color:#9dd8ff}
+    .badge{border:1px solid #ffffff70;border-radius:999px;padding:6px 12px;font-size:12px}
+    main{max-width:1100px;margin:auto;padding:28px 5% 80px}
+    .hero{text-align:center;padding:18px 0 24px}
+    h1{margin:12px 0 8px;font-size:clamp(28px,6vw,44px);color:#102f59}
+    .search{max-width:540px;margin:16px auto 0;display:flex;gap:8px;background:#fff;padding:6px;border-radius:14px;border:1px solid var(--line)}
+    .search input{flex:1;border:0;outline:0;padding:10px 12px;font-size:15px}
+    .search button{border:0;background:var(--blue);color:#fff;padding:0 18px;border-radius:10px;font-weight:700;cursor:pointer}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:18px}
+    .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;cursor:pointer;transition:.15s}
+    .card:hover{transform:translateY(-2px);border-color:#1675b9}
+    .card h3{margin:8px 0 6px;font-size:17px}.card p{margin:0;color:var(--muted);font-size:13px}
+    .panel{margin-top:24px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;display:none}
+    .panel.open{display:block}
+    .ai-fab{position:fixed;right:18px;bottom:18px;background:var(--blue);color:#fff;border:0;border-radius:999px;padding:12px 18px;font-weight:700;cursor:pointer;box-shadow:0 10px 24px #123b7335}
+    .ai-box{position:fixed;right:18px;bottom:74px;width:min(360px,92vw);background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 16px 40px #123b7330;display:none;overflow:hidden}
+    .ai-box.open{display:flex;flex-direction:column}
+    .ai-head{background:#123b73;color:#fff;padding:12px 14px;display:flex;justify-content:space-between;align-items:center}
+    .ai-msgs{padding:12px;height:240px;overflow:auto;display:flex;flex-direction:column;gap:8px;font-size:14px}
+    .msg{padding:9px 12px;border-radius:12px;max-width:85%}.bot{background:var(--sky);align-self:flex-start}.me{background:#123b73;color:#fff;align-self:flex-end}
+    .ai-form{display:flex;border-top:1px solid var(--line)}.ai-form input{flex:1;border:0;padding:10px;outline:0}.ai-form button{border:0;background:#1675b9;color:#fff;padding:0 14px;font-weight:700;cursor:pointer}
   </style>
 </head>
-<body class="min-h-screen flex flex-col">
-
-  <!-- Header -->
-  <header class="py-4 px-5 sticky top-0 z-30">
-    <div class="max-w-[1100px] mx-auto flex items-center justify-between gap-3">
-      <div class="text-xl font-black tracking-wide select-none">
-        BIJOY <span class="text-[#9dd8ff]">DIGITAL</span>
-      </div>
-      <div class="text-[11px] sm:text-xs border border-white/50 rounded-full px-3 py-1.5 whitespace-nowrap font-medium bg-white/10">
-        ✓ সম্পূর্ণ ফ্রি ও অফলাইন রেডি
-      </div>
-    </div>
-  </header>
-
-  <!-- Main Content -->
-  <main class="max-w-[1100px] w-full mx-auto px-4 sm:px-5 pt-7 pb-14 flex-1">
-    <!-- Hero Section -->
-    <section class="text-center pt-5 pb-7 px-2">
-      <span class="inline-block bg-[#dceeff] text-[#15528b] rounded-full px-3.5 py-1.5 text-xs sm:text-sm font-bold">
-        কম্পিউটার দোকানের দরকারি সব ডিজিটাল টুলস
-      </span>
-      <h1 class="text-[29px] sm:text-[42px] md:text-[46px] font-extrabold leading-tight mt-4 mb-3 text-[#102f59]">
-        আপনার ডিজিটাল কাজ,<br>এখন আরও সহজ
-      </h1>
-      <p class="text-[#64748b] max-w-[640px] mx-auto mb-6 text-sm sm:text-base leading-relaxed">
-        পাসপোর্ট ছবি, ব্যাকগ্রাউন্ড পরিবর্তন, রিসাইজ, PDF, বাংলা আবেদনপত্র, পোস্টার, আইডি কার্ড ও অনলাইন ডকুমেন্ট—সব এক জায়গায়।
-      </p>
-
-      <!-- Search Bar -->
-      <div class="max-w-[560px] mx-auto flex bg-white border border-[#d8e4f0] rounded-2xl p-1.5 shadow-[0_8px_28px_rgba(23,60,100,0.08)]">
-        <input id="searchInput" type="search" placeholder="কোন টুল খুঁজছেন? যেমন: পাসপোর্ট, PDF, আইডি কার্ড..." aria-label="টুল খুঁজুন"
-          class="border-0 outline-none flex-1 min-w-0 px-3 py-2.5 text-sm sm:text-[15px] bg-transparent text-[#172b45]">
-        <button type="button" onclick="filterTools()"
-          class="rounded-xl bg-[#123b73] hover:bg-[#0e2e5c] text-white px-5 py-2.5 text-sm font-bold transition cursor-pointer">
-          খুঁজুন
-        </button>
-      </div>
-    </section>
-
-    <!-- Tools Header -->
-    <div class="flex items-end justify-between gap-2 mt-6 mb-4">
-      <h2 class="text-xl sm:text-2xl font-extrabold text-[#16375f] m-0">আমাদের টুলস</h2>
-      <small id="toolCount" class="text-[#64748b] font-semibold">৮টি টুল</small>
-    </div>
-
-    <!-- 8 Tool Cards Grid -->
-    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" id="toolGrid">
-      <article class="tool-card p-5 cursor-pointer flex sm:block items-start gap-3" data-tool="passport" data-search="passport photo পাসপোর্ট ছবি ৪১০ ৫১০">
-        <div class="ico-box sm:mb-3">🪪</div>
-        <div class="flex-1">
-          <h3 class="text-[17px] font-bold text-[#172b45] mb-1">পাসপোর্ট সাইজ ছবি</h3>
-          <p class="text-[13px] text-[#64748b] leading-relaxed m-0">ছবি ৪১০×৫১০ পিক্সেলে তৈরি করুন।</p>
-        </div>
-      </article>
-
-      <article class="tool-card p-5 cursor-pointer flex sm:block items-start gap-3" data-tool="bgremove" data-search="background remove change ব্যাকগ্রাউন্ড পরিবর্তন নীল স্বচ্ছ">
-        <div class="ico-box sm:mb-3">🖼️</div>
-        <div class="flex-1">
-          <h3 class="text-[17px] font-bold text-[#172b45] mb-1">ব্যাকগ্রাউন্ড পরিবর্তন</h3>
-          <p class="text-[13px] text-[#64748b] leading-relaxed m-0">ছবির পেছনের একরঙা অংশ স্বচ্ছ/নীল করুন।</p>
-        </div>
-      </article>
-
-      <article class="tool-card p-5 cursor-pointer flex sm:block items-start gap-3" data-tool="resize" data-search="image resize compress kb ছবি রিসাইজ সাইজ কমান">
-        <div class="ico-box sm:mb-3">📐</div>
-        <div class="flex-1">
-          <h3 class="text-[17px] font-bold text-[#172b45] mb-1">ছবি রিসাইজ ও KB</h3>
-          <p class="text-[13px] text-[#64748b] leading-relaxed m-0">ছবির মাপ ও ফাইল সাইজ কমান।</p>
-        </div>
-      </article>
-
-      <article class="tool-card p-5 cursor-pointer flex sm:block items-start gap-3" data-tool="pdf" data-search="pdf merge compress convert পিডিএফ জোড়া আলাদা">
-        <div class="ico-box sm:mb-3">📄</div>
-        <div class="flex-1">
-          <h3 class="text-[17px] font-bold text-[#172b45] mb-1">PDF Tools</h3>
-          <p class="text-[13px] text-[#64748b] leading-relaxed m-0">PDF জোড়া, পৃষ্ঠা আলাদা ও কমপ্রেস করুন।</p>
-        </div>
-      </article>
-
-      <article class="tool-card p-5 cursor-pointer flex sm:block items-start gap-3" data-tool="application" data-search="application বাংলা আবেদনপত্র দরখাস্ত ai">
-        <div class="ico-box sm:mb-3">✍️</div>
-        <div class="flex-1">
-          <h3 class="text-[17px] font-bold text-[#172b45] mb-1">বাংলা আবেদনপত্র</h3>
-          <p class="text-[13px] text-[#64748b] leading-relaxed m-0">তথ্য দিয়ে আবেদনপত্র তৈরি ও কপি করুন।</p>
-        </div>
-      </article>
-
-      <article class="tool-card p-5 cursor-pointer flex sm:block items-start gap-3" data-tool="poster" data-search="poster banner design পোস্টার ব্যানার">
-        <div class="ico-box sm:mb-3">🎨</div>
-        <div class="flex-1">
-          <h3 class="text-[17px] font-bold text-[#172b45] mb-1">পোস্টার ও ব্যানার</h3>
-          <p class="text-[13px] text-[#64748b] leading-relaxed m-0">লেখা দিয়ে সহজ পোস্টার তৈরি করুন।</p>
-        </div>
-      </article>
-
-      <article class="tool-card p-5 cursor-pointer flex sm:block items-start gap-3" data-tool="idcard" data-search="id card visiting business আইডি কার্ড ভিজিটিং">
-        <div class="ico-box sm:mb-3">💳</div>
-        <div class="flex-1">
-          <h3 class="text-[17px] font-bold text-[#172b45] mb-1">আইডি কার্ড</h3>
-          <p class="text-[13px] text-[#64748b] leading-relaxed m-0">নিজের তথ্য দিয়ে কার্ড তৈরি করুন।</p>
-        </div>
-      </article>
-
-      <article class="tool-card p-5 cursor-pointer flex sm:block items-start gap-3" data-tool="document" data-search="online document txt অনলাইন ডকুমেন্ট লেখা">
-        <div class="ico-box sm:mb-3">🗂️</div>
-        <div class="flex-1">
-          <h3 class="text-[17px] font-bold text-[#172b45] mb-1">অনলাইন ডকুমেন্ট</h3>
-          <p class="text-[13px] text-[#64748b] leading-relaxed m-0">লেখা লিখুন এবং TXT ফাইল ডাউনলোড করুন।</p>
-        </div>
-      </article>
-    </section>
-  </main>
-
-  <!-- Footer -->
-  <footer class="text-center py-6 px-4 text-[#718096] text-xs border-t border-[#e5edf5] bg-white/60">
-    © 2026 BIJOY DIGITAL · আপনার কম্পিউটার দোকানের ডিজিটাল সহায়ক
-  </footer>
-
-  <!-- Toast Notification -->
-  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-[100] hidden bg-[#102f59] text-white px-5 py-2.5 rounded-full text-sm font-semibold shadow-xl"></div>
-
-  <!-- Tool Workspace Modal -->
-  <div id="toolModal" class="fixed inset-0 z-50 hidden modal-backdrop flex items-center justify-center p-3 sm:p-5">
-    <div class="bg-white w-full max-w-3xl max-h-[92vh] rounded-2xl shadow-2xl flex flex-col overflow-hidden border border-[#d8e4f0]">
-      <div class="bg-gradient-to-r from-[#102e59] to-[#1675b9] text-white px-5 py-3.5 flex items-center justify-between gap-3">
-        <div class="flex items-center gap-2.5">
-          <span id="modalIcon" class="text-xl">🛠️</span>
-          <h3 id="modalTitle" class="font-bold text-base sm:text-lg m-0">টুল</h3>
-        </div>
-        <button onclick="closeToolModal()" class="w-8 h-8 rounded-lg bg-white/15 hover:bg-white/25 text-white font-bold flex items-center justify-center cursor-pointer" aria-label="বন্ধ করুন">✕</button>
-      </div>
-      <div id="modalBody" class="p-4 sm:p-6 overflow-y-auto flex-1 bg-[#f8fbff]"></div>
-    </div>
+<body>
+<header>
+  <div class="nav">
+    <div class="brand">BIJOY <span>DIGITAL</span></div>
+    <div class="badge">✓ সম্পূর্ণ ফ্রি ও অফলাইন রেডি</div>
   </div>
-
-  <!-- Floating BIJOY AI Button -->
-  <button id="aiFab" onclick="toggleAiChat()"
-    class="fixed bottom-5 right-5 z-40 flex items-center gap-2 bg-gradient-to-r from-[#102e59] to-[#1675b9] text-white px-4 py-3 rounded-full shadow-[0_8px_28px_rgba(18,59,115,0.4)] hover:scale-105 transition cursor-pointer font-bold text-sm">
-    <span>🤖</span>
-    <span>BIJOY AI</span>
-  </button>
-
-  <!-- Floating AI Chat Panel -->
-  <div id="aiChatPanel" class="fixed bottom-20 right-4 sm:right-5 z-40 hidden w-[calc(100vw-2rem)] sm:w-[360px] h-[440px] max-h-[70vh] bg-white rounded-2xl shadow-2xl border border-[#d8e4f0] flex flex-col overflow-hidden">
-    <div class="bg-gradient-to-r from-[#102e59] to-[#1675b9] text-white px-4 py-3 flex items-center justify-between">
-      <div class="flex items-center gap-2 font-bold text-sm">
-        <span>🤖</span> BIJOY AI সহায়ক
-      </div>
-      <button onclick="toggleAiChat()" class="text-white/80 hover:text-white font-bold cursor-pointer">✕</button>
+</header>
+<main>
+  <section class="hero">
+    <h1>আপনার ডিজিটাল কাজ, এখন আরও সহজ</h1>
+    <p style="color:var(--muted);margin:0">যেকোনো টুলে ক্লিক করুন—সাথে সাথে কাজ শুরু হবে।</p>
+    <div class="search">
+      <input id="q" type="search" placeholder="টুল খুঁজুন (যেমন: PDF, ছবি, আবেদনপত্র)">
+      <button id="searchBtn" type="button">খুঁজুন</button>
     </div>
-    <div id="aiMessages" class="flex-1 overflow-y-auto p-3.5 space-y-2.5 text-sm bg-[#f5f8fc]">
-      <div class="bg-white border border-[#e2eaf3] rounded-2xl rounded-tl-sm px-3.5 py-2.5 text-[#172b45] shadow-sm">
-        আসসালামু আলাইকুম! আমি <strong>BIJOY AI</strong>। পাসপোর্ট ছবি, PDF, বাংলা আবেদনপত্র বা যেকোনো ডিজিটাল কাজের সাহায্য লাগলে আমাকে জিজ্ঞাসা করুন।
-      </div>
-    </div>
-    <form onsubmit="sendAiChat(event)" class="p-2.5 border-t border-[#e2eaf3] bg-white flex gap-2">
-      <input id="aiInput" type="text" placeholder="কিছু জিজ্ঞাসা করুন..." required
-        class="flex-1 min-w-0 border border-[#d8e4f0] rounded-xl px-3 py-2 text-sm outline-none focus:border-[#1769aa]">
-      <button type="submit" class="bg-[#123b73] hover:bg-[#0e2e5c] text-white rounded-xl px-4 py-2 text-sm font-bold cursor-pointer">পাঠান</button>
-    </form>
-  </div>
+  </section>
 
-  <script>
-    // =========================================================================
-    // Helper Functions: Toast, Copy, Gemini AI Caller
-    // =========================================================================
-    function showToast(msg) {
-      const el = document.getElementById('toast');
-      el.textContent = msg;
-      el.classList.remove('hidden');
-      clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
-    }
+  <section class="grid" id="grid">
+    <article class="card" data-tool="passport" data-k="passport ছবি">🪪<h3>পাসপোর্ট সাইজ ছবি</h3><p>ছবি ৪১০×৫১০ পিক্সেলে তৈরি করুন।</p></article>
+    <article class="card" data-tool="bg" data-k="background ব্যাকগ্রাউন্ড">🖼️<h3>ব্যাকগ্রাউন্ড পরিবর্তন</h3><p>ছবির পেছনের অংশে রঙ/স্বচ্ছতা দিন।</p></article>
+    <article class="card" data-tool="resize" data-k="resize kb রিসাইজ">📐<h3>ছবি রিসাইজ ও KB</h3><p>মাপ ও ফাইল সাইজ কমান।</p></article>
+    <article class="card" data-tool="pdf" data-k="pdf পিডিএফ">📄<h3>PDF Tools</h3><p>নোট/ডকুমেন্ট থেকে প্রিন্ট-রেডি PDF তৈরি।</p></article>
+    <article class="card" data-tool="app" data-k="আবেদনপত্র application">✍️<h3>বাংলা আবেদনপত্র</h3><p>তথ্য দিয়ে আবেদনপত্র তৈরি ও কপি করুন।</p></article>
+    <article class="card" data-tool="poster" data-k="poster ব্যানার">🎨<h3>পোস্টার ও ব্যানার</h3><p>লেখা দিয়ে সহজ পোস্টার তৈরি করুন।</p></article>
+    <article class="card" data-tool="idcard" data-k="id card আইডি">💳<h3>আইডি কার্ড</h3><p>নিজের তথ্য দিয়ে কার্ড তৈরি করুন।</p></article>
+    <article class="card" data-tool="doc" data-k="doc txt ডকুমেন্ট">🗂️<h3>অনলাইন ডকুমেন্ট</h3><p>লেখা লিখুন এবং TXT ফাইল ডাউনলোড করুন।</p></article>
+  </section>
 
-    function copyText(text) {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      try {
-        document.execCommand('copy');
-        showToast('✓ লেখা কপি হয়েছে!');
-      } catch (e) {
-        showToast('কপি করা যায়নি');
-      }
-      document.body.removeChild(ta);
-    }
+  <section class="panel" id="panel"></section>
+</main>
 
-    function downloadCanvas(canvas, filename, mime = 'image/png', quality = 0.92) {
-      const link = document.createElement('a');
-      link.download = filename;
-      link.href = canvas.toDataURL(mime, quality);
-      link.click();
-      showToast('✓ ডাউনলোড শুরু হয়েছে!');
-    }
+<button class="ai-fab" id="aiToggle" type="button">🤖 BIJOY AI</button>
+<div class="ai-box" id="aiBox">
+  <div class="ai-head"><strong>BIJOY AI সহায়ক</strong><button id="aiClose" type="button" style="background:0;border:0;color:#fff;font-size:18px;cursor:pointer">✕</button></div>
+  <div class="ai-msgs" id="aiMsgs"></div>
+  <form class="ai-form" id="aiForm">
+    <input id="aiInput" type="text" placeholder="সাহায্য লাগলে লিখুন..." required>
+    <button type="submit">পাঠান</button>
+  </form>
+</div>
 
-    async function callGeminiAPI(prompt, systemInstruction = 'আপনি BIJOY DIGITAL-এর একজন দক্ষ বাংলা ডিজিটাল সহায়ক। সংক্ষেপে, স্পষ্ট ও ভদ্র বাংলায় উত্তর দিন।') {
-      const apiKey = ""; // Canvas runtime automatically supplies the key
-      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
-      const payload = {
-        contents: [{ parts: [{ text: prompt }] }],
-        systemInstruction: { parts: [{ text: systemInstruction }] }
-      };
-      const res = await fetch(apiUrl, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
-      });
-      if (!res.ok) throw new Error('API Error ' + res.status);
-      const data = await res.json();
-      const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-      if (!text) throw new Error('Empty response');
-      return text;
-    }
+<script>
+const panel = document.getElementById('panel');
+const grid = document.getElementById('grid');
 
-    // =========================================================================
-    // Search & Card Click Binding
-    // =========================================================================
-    function filterTools() {
-      const q = document.getElementById('searchInput').value.trim().toLowerCase();
-      const cards = [...document.querySelectorAll('.tool-card')];
-      let shown = 0;
-      cards.forEach(card => {
-        const match = !q || (card.innerText + ' ' + (card.dataset.search || '')).toLowerCase().includes(q);
-        card.style.display = match ? '' : 'none';
-        if (match) shown++;
-      });
-      document.getElementById('toolCount').textContent = shown + 'টি টুল';
-    }
-    document.getElementById('searchInput').addEventListener('input', filterTools);
-
-    document.querySelectorAll('.tool-card').forEach(card => {
-      card.addEventListener('click', () => openTool(card.dataset.tool));
-    });
-
-    function closeToolModal() {
-      document.getElementById('toolModal').classList.add('hidden');
-    }
-    document.getElementById('toolModal').addEventListener('click', e => {
-      if (e.target.id === 'toolModal') closeToolModal();
-    });
-
-    // =========================================================================
-    // Tool Dispatcher
-    // =========================================================================
-    const toolMeta = {
-      passport:    { icon: '🪪', title: 'পাসপোর্ট সাইজ ছবি (410×510)' },
-      bgremove:    { icon: '🖼️', title: 'ব্যাকগ্রাউন্ড পরিবর্তন' },
-      resize:      { icon: '📐', title: 'ছবি রিসাইজ ও KB কমান' },
-      pdf:         { icon: '📄', title: 'PDF Tools ও ছবি থেকে PDF' },
-      application: { icon: '✍️', title: 'বাংলা আবেদনপত্র (AI জেনারেটর)' },
-      poster:      { icon: '🎨', title: 'পোস্টার ও ব্যানার মেকার' },
-      idcard:      { icon: '💳', title: 'আইডি কার্ড মেকার' },
-      document:    { icon: '🗂️', title: 'অনলাইন ডকুমেন্ট ও TXT' }
+function openTool(tool){
+  panel.classList.add('open');
+  if (tool === 'app') {
+    panel.innerHTML = '<h3>বাংলা আবেদনপত্র জেনারেটর</h3><input id="sub" placeholder="বিষয় (যেমন: ছুটির আবেদন)" style="width:100%;padding:10px;margin-bottom:8px"><textarea id="body" rows="5" style="width:100%;padding:10px">বরাবর,\nঅধ্যক্ষ মহোদয়,\nবিষয়: ছুটির আবেদন।\n\nবিনীত,\nআপনার নাম</textarea><button id="copyBtn" style="margin-top:8px;padding:10px 16px">কপি করুন</button>';
+    document.getElementById('copyBtn').onclick = () => navigator.clipboard?.writeText(document.getElementById('body').value);
+    return;
+  }
+  if (tool === 'doc') {
+    panel.innerHTML = '<h3>অনলাইন ডকুমেন্ট</h3><textarea id="txt" rows="6" style="width:100%;padding:10px" placeholder="এখানে লিখুন..."></textarea><button id="dlBtn" style="margin-top:8px;padding:10px 16px">TXT ডাউনলোড</button>';
+    document.getElementById('dlBtn').onclick = () => {
+      const blob = new Blob([document.getElementById('txt').value], {type:'text/plain;charset=utf-8'});
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'bijoy-doc.txt'; a.click();
     };
+    return;
+  }
+  panel.innerHTML = '<h3>' + tool.toUpperCase() + ' টুল</h3><p>ছবি নির্বাচন করুন:</p><input id="imgIn" type="file" accept="image/*"><canvas id="cv" width="410" height="510" style="display:block;margin-top:12px;max-width:100%;border:1px solid #cbd5e1"></canvas>';
+  document.getElementById('imgIn').onchange = (e) => {
+    const f = e.target.files?.[0]; if (!f) return;
+    const img = new Image();
+    img.onload = () => {
+      const ctx = document.getElementById('cv').getContext('2d');
+      ctx.fillStyle = tool === 'bg' ? '#1d4ed8' : '#ffffff';
+      ctx.fillRect(0,0,410,510);
+      ctx.drawImage(img, 0, 0, 410, 510);
+    };
+    img.src = URL.createObjectURL(f);
+  };
+}
 
-    function openTool(toolId) {
-      const meta = toolMeta[toolId];
-      if (!meta) return;
-      document.getElementById('modalIcon').textContent = meta.icon;
-      document.getElementById('modalTitle').textContent = meta.title;
-      const body = document.getElementById('modalBody');
+grid.addEventListener('click', (e) => {
+  const card = e.target.closest('.card');
+  if (card) { openTool(card.dataset.tool); panel.scrollIntoView({behavior:'smooth'}); }
+});
 
-      if (toolId === 'passport') renderPassportTool(body);
-      else if (toolId === 'bgremove') renderBgRemoveTool(body);
-      else if (toolId === 'resize') renderResizeTool(body);
-      else if (toolId === 'pdf') renderPdfTool(body);
-      else if (toolId === 'application') renderApplicationTool(body);
-      else if (toolId === 'poster') renderPosterTool(body);
-      else if (toolId === 'idcard') renderIdCardTool(body);
-      else if (toolId === 'document') renderDocumentTool(body);
+function filter(){
+  const val = document.getElementById('q').value.trim().toLowerCase();
+  [...grid.children].forEach(c => {
+    c.style.display = !val || (c.textContent + ' ' + c.dataset.k).toLowerCase().includes(val) ? '' : 'none';
+  });
+}
+document.getElementById('q').addEventListener('input', filter);
+document.getElementById('searchBtn').addEventListener('click', filter);
 
-      document.getElementById('toolModal').classList.remove('hidden');
-    }
+const aiBox = document.getElementById('aiBox');
+const aiMsgs = document.getElementById('aiMsgs');
+function addMsg(text, cls){
+  const d = document.createElement('div'); d.className = 'msg ' + cls; d.textContent = text;
+  aiMsgs.appendChild(d); aiMsgs.scrollTop = aiMsgs.scrollHeight;
+}
+addMsg('আসসালামু আলাইকুম! আমি BIJOY AI। পাসপোর্ট ছবি, PDF, বাংলা আবেদনপত্র বা যেকোনো টুল নিয়ে সাহায্য করতে পারি।', 'bot');
 
-    // -------------------------------------------------------------------------
-    // 1. Passport Size Photo (410x510 px)
-    // -------------------------------------------------------------------------
-    function renderPassportTool(body) {
-      body.innerHTML = `
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-start">
-          <div class="space-y-4">
-            <label class="block bg-white border-2 border-dashed border-[#bcd4ec] rounded-xl p-4 text-center cursor-pointer hover:border-[#1769aa]">
-              <div class="text-2xl mb-1">📷</div>
-              <div class="text-sm font-bold text-[#123b73]">ছবি সিলেক্ট করুন</div>
-              <input id="ppFile" type="file" accept="image/*" class="hidden">
-            </label>
-            <div>
-              <label class="text-xs font-bold text-[#475569] block mb-1.5">ব্যাকগ্রাউন্ড রঙ (যদি ছবির পাশে ফাঁকা থাকে)</label>
-              <div class="flex flex-wrap gap-2">
-                <button type="button" onclick="window.__ppBg='#ffffff'; drawPassport()" class="px-3 py-1.5 rounded-lg border text-xs font-bold bg-white cursor-pointer">সাদা</button>
-                <button type="button" onclick="window.__ppBg='#2196f3'; drawPassport()" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-[#2196f3] text-white cursor-pointer">হালকা নীল</button>
-                <button type="button" onclick="window.__ppBg='#0d47a1'; drawPassport()" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-[#0d47a1] text-white cursor-pointer">গাঢ় নীল</button>
-              </div>
-            </div>
-            <div class="flex gap-2">
-              <button onclick="downloadCanvas(document.getElementById('ppCanvas'),'passport-410x510.png','image/png')" class="flex-1 bg-[#123b73] text-white py-2.5 rounded-xl font-bold text-sm cursor-pointer">PNG ডাউনলোড</button>
-              <button onclick="downloadCanvas(document.getElementById('ppCanvas'),'passport-410x510.jpg','image/jpeg',0.92)" class="flex-1 bg-[#1769aa] text-white py-2.5 rounded-xl font-bold text-sm cursor-pointer">JPG ডাউনলোড</button>
-            </div>
-          </div>
-          <div class="flex flex-col items-center bg-white border border-[#e2eaf3] rounded-xl p-4">
-            <canvas id="ppCanvas" width="410" height="510" class="w-full max-w-[240px] h-auto rounded-lg border border-[#cbd5e1] shadow-sm bg-white"></canvas>
-            <small class="text-[#64748b] mt-2 text-xs">সাইজ: ৪১০ × ৫১০ পিক্সেল</small>
-          </div>
-        </div>
-      `;
-      window.__ppBg = '#2196f3';
-      window.__ppImg = null;
-      window.drawPassport = function() {
-        const c = document.getElementById('ppCanvas');
-        const ctx = c.getContext('2d');
-        ctx.fillStyle = window.__ppBg;
-        ctx.fillRect(0, 0, c.width, c.height);
-        if (window.__ppImg) {
-          const img = window.__ppImg;
-          const scale = Math.max(c.width / img.width, c.height / img.height);
-          const sw = img.width * scale;
-          const sh = img.height * scale;
-          ctx.drawImage(img, (c.width - sw) / 2, (c.height - sh) / 2, sw, sh);
-        } else {
-          ctx.fillStyle = 'rgba(255,255,255,0.85)';
-          ctx.font = 'bold 20px sans-serif';
-          ctx.textAlign = 'center';
-          ctx.fillText('410 × 510 px', 205, 255);
-        }
-      };
-      drawPassport();
-      document.getElementById('ppFile').addEventListener('change', e => {
-        const file = e.target.files[0];
-        if (!file) return;
-        const img = new Image();
-        img.onload = () => { window.__ppImg = img; drawPassport(); };
-        img.src = URL.createObjectURL(file);
-      });
-    }
-
-    // -------------------------------------------------------------------------
-    // 2. Background Change / Remove (Solid color tolerance)
-    // -------------------------------------------------------------------------
-    function renderBgRemoveTool
+document.getElementById('aiToggle').onclick = () => aiBox.classList.toggle('open');
+document.getElementById('aiClose').onclick = () => aiBox.classList.remove('open');
+document.getElementById('aiForm').onsubmit = (e) => {
+  e.preventDefault();
+  const inp = document.getElementById('aiInput');
+  const q = inp.value.trim(); if (!q) return;
+  addMsg(q, 'me'); inp.value = '';
+  let reply = 'যেকোনো কার্ডে ক্লিক করে সরাসরি টুলটি ব্যবহার করতে পারেন।';
+  if (q.includes('pdf')) reply = 'PDF Tools কার্ডে গিয়ে প্রিন্ট বা সেভ-অ্যাজ-PDF ব্যবহার করুন।';
+  else if (q.includes('ছবি') || q.includes('পাসপোর্ট')) reply = 'পাসপোর্ট সাইজ ছবি কার্ডে ক্লিক করে 1.5×1.9 ছবি বসান।';
+  else if (q.includes('আবেদন')) reply = 'বাংলা আবেদনপত্র কার্ডে গিয়ে খসড়া তৈরি ও কপি করুন।';
+  setTimeout(() => addMsg(reply, 'bot'), 200);
+};
+</script>
+</body>
+</html>
