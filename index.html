@@ -337,3 +337,34 @@ document.getElementById('aiForm').onsubmit = (e) => {
 </script>
 </body>
 </html>
+<div id="passportBox">
+  <select id="bgColor">
+    <option value="#ffffff">সাদা ব্যাকগ্রাউন্ড</option>
+    <option value="#1d4ed8">রয়্যাল ব্লু</option>
+    <option value="#e2e8f0">হালকা ধূসর</option>
+  </select>
+  <button type="button" id="dlPassport">৪১০×৫১০ JPG নামান</button>
+  <canvas id="pCanvas" width="410" height="510"></canvas>
+</div>
+<script>
+const pCanvas = document.getElementById('pCanvas');
+const pCtx = pCanvas.getContext('2d');
+let loadedImg = null;
+
+function renderPassport() {
+  pCtx.fillStyle = document.getElementById('bgColor').value;
+  pCtx.fillRect(0, 0, 410, 510);
+  if (!loadedImg) return;
+  const scale = Math.max(410 / loadedImg.width, 510 / loadedImg.height);
+  const w = loadedImg.width * scale, h = loadedImg.height * scale;
+  pCtx.drawImage(loadedImg, (410 - w) / 2, (510 - h) / 2, w, h);
+}
+
+document.getElementById('bgColor').addEventListener('change', renderPassport);
+document.getElementById('dlPassport').addEventListener('click', () => {
+  const a = document.createElement('a');
+  a.href = pCanvas.toDataURL('image/jpeg', 0.92);
+  a.download = 'passport-410x510.jpg';
+  a.click();
+});
+</script>
