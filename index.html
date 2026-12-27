@@ -24,14 +24,14 @@ let name=prompt("নতুন নাম",db.services[i].name);
 if(name===null)return;
 let price=prompt("নতুন মূল্য",db.services[i].price);
 if(price===null)return;
-db.services[i]={name:name,price:Number(price)||0};
+db.services[i]={name,price:Number(price)||0};
 save();
 renderServiceList();
 updateHome();
 }
 
 function removeService(i){
-if(confirm("সার্ভিস মুছবেন?")){
+if(confirm("মুছবেন?")){
 db.services.splice(i,1);
 save();
 renderServiceList();
