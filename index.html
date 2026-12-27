@@ -1,51 +1,34 @@
 
-function addService(){
-let name=document.getElementById("newService").value.trim();
-let price=Number(document.getElementById("newServicePrice").value);
-if(!name){alert("নাম লিখুন");return}
-db.services.push({name,price});
-save();
-renderServiceList();
-updateHome();
-document.getElementById("newService").value="";
+"newService").value="";
 document.getElementById("newServicePrice").value="";
 }
-
 function renderServiceList(){
 document.getElementById("serviceList").innerHTML=db.services.map((s,i)=>
 "<div class='result'>"+escapeHTML(s.name)+" | ৳"+s.price+
-" <button onclick='editService("+i+")'>Edit</button>"+
-" <button class='danger' onclick='removeService("+i+")'>Delete</button></div>"
+" <button onclick='editService("+i+")'>এডিট</button>"+
+" <button class='danger' onclick='removeService("+i+")'>ডিলিট</button></div>"
 ).join("");
 }
-
 function editService(i){
 let name=prompt("নতুন নাম",db.services[i].name);
 if(name===null)return;
 let price=prompt("নতুন মূল্য",db.services[i].price);
 if(price===null)return;
 db.services[i]={name,price:Number(price)||0};
-save();
-renderServiceList();
-updateHome();
+save();renderServiceList();updateHome();
 }
-
 function removeService(i){
 if(confirm("মুছবেন?")){
 db.services.splice(i,1);
-save();
-renderServiceList();
-updateHome();
+save();renderServiceList();updateHome();
 }
 }
-
 function convertUnit(){
 let v=Number(document.getElementById("convertInput").value);
 let t=document.getElementById("convertType").value;
 let r=t==="cm"?v*2.54:t==="inch"?v/2.54:t==="kb"?v/1024:v*1024;
 document.getElementById("convertResult").textContent="ফলাফল: "+r.toFixed(3);
 }
-
 function adminLogin(){
 if(document.getElementById("adminPass").value===db.password){
 document.getElementById("adminLogin").classList.add("hidden");
@@ -53,26 +36,21 @@ document.getElementById("adminArea").classList.remove("hidden");
 document.getElementById("settingName").value=db.name;
 }else alert("পাসওয়ার্ড ভুল");
 }
-
 function saveSettings(){
 let name=document.getElementById("settingName").value.trim();
-if(name)db.name=name;
 let pass=document.getElementById("settingPass").value;
+if(name)db.name=name;
 if(pass){
 if(pass.length<6){alert("কমপক্ষে ৬ অক্ষর দিন");return}
 db.password=pass;
 }
-save();
-updateHome();
-alert("সেটিংস সংরক্ষণ হয়েছে");
+save();updateHome();alert("সেটিংস সংরক্ষণ হয়েছে");
 }
-
 function logout(){
 document.getElementById("adminArea").classList.add("hidden");
 document.getElementById("adminLogin").classList.remove("hidden");
 document.getElementById("adminPass").value="";
 }
-
 function backup(){
 let blob=new Blob([JSON.stringify(db,null,2)],{type:"application/json"});
 let a=document.createElement("a");
@@ -81,7 +59,6 @@ a.download="bijoy-shop-backup.json";
 a.click();
 URL.revokeObjectURL(a.href);
 }
-
 function restore(){
 let f=document.getElementById("restoreFile").files[0];
 if(!f){alert("ফাইল নির্বাচন করুন");return}
@@ -92,15 +69,12 @@ let d=JSON.parse(r.result);
 if(!Array.isArray(d.services)||!Array.isArray(d.customers)||
 !Array.isArray(d.accounts)||!Array.isArray(d.sales))throw Error();
 if(!confirm("পুরোনো ডেটা বদলে যাবে। চালিয়ে যাবেন?"))return;
-db=d;
-save();
-updateHome();
+db=d;save();updateHome();
 alert("Backup Restore হয়েছে");
 }catch(e){alert("ভুল Backup ফাইল")}
 };
 r.readAsText(f);
 }
-
 save();
 updateHome();
 </script>
