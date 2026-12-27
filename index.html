@@ -4,485 +4,113 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#123b73">
-  <meta name="description" content="BIJOY DIGITAL — প্রয়োজনীয় ডিজিটাল সার্ভিস ও অনলাইন টুলস।">
-  <title>BIJOY DIGITAL | Digital Service Center</title>
-
+  <meta name="description" content="BIJOY DIGITAL — বিনামূল্যে অনলাইন ডিজিটাল টুলস।">
+  <title>BIJOY DIGITAL | Free Digital Tools</title>
   <style>
-    /* =========================================================
-       DESIGN SETTINGS — এখানে রং, ফন্ট ও সাইটের মাপ পরিবর্তন করুন
-       ========================================================= */
-    :root {
-      --primary: #123b73;
-      --primary2: #1769aa;
-      --accent: #16a6a1;
-      --page: #f4f7fb;
-      --card: #ffffff;
-      --text: #172b45;
-      --muted: #66758a;
-      --line: #e1e9f2;
-      --soft: #eaf4ff;
-      --shadow: 0 12px 35px rgba(20, 55, 95, .08);
-      --radius: 18px;
-    }
-
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, "Noto Sans Bengali", "Segoe UI", sans-serif;
-      background: var(--page);
-      color: var(--text);
-    }
-    button, input, textarea, select { font: inherit; }
-    button, a { -webkit-tap-highlight-color: transparent; }
-    a { color: inherit; }
-    .container { width: min(1120px, 92%); margin: auto; }
-
-    header {
-      color: white;
-      background: linear-gradient(120deg, #102e59, var(--primary2));
-      box-shadow: 0 5px 22px rgba(18,59,115,.16);
-      position: sticky;
-      top: 0;
-      z-index: 20;
-    }
-    .nav {
-      min-height: 72px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      text-decoration: none;
-      font-size: 20px;
-      font-weight: 900;
-      letter-spacing: .3px;
-    }
-    .brand-logo {
-      width: 42px; height: 42px;
-      display: grid; place-items: center;
-      border-radius: 13px;
-      color: var(--primary);
-      background: white;
-      font-size: 22px;
-    }
-    .brand span { color: #a9dcff; }
-    .nav-right { display: flex; align-items: center; gap: 10px; }
-    .nav-link {
-      color: white; text-decoration: none; font-size: 14px;
-      padding: 9px 12px; border-radius: 10px;
-    }
-    .nav-link:hover { background: rgba(255,255,255,.13); }
-    .theme-btn {
-      border: 1px solid #ffffff55; color: white;
-      background: #ffffff12; border-radius: 11px;
-      padding: 9px 12px; cursor: pointer;
-    }
-
-    .hero {
-      padding: 58px 0 38px;
-      text-align: center;
-      background:
-        radial-gradient(circle at 12% 20%, rgba(22,166,161,.10), transparent 26%),
-        radial-gradient(circle at 88% 12%, rgba(23,105,170,.12), transparent 28%);
-    }
-    .tag {
-      display: inline-flex; gap: 7px; align-items: center;
-      background: #dceeff; color: #15528b;
-      border-radius: 30px; padding: 8px 14px;
-      font-size: 13px; font-weight: 800;
-    }
-    h1 {
-      color: var(--primary); font-size: clamp(30px, 6vw, 52px);
-      line-height: 1.2; margin: 18px 0 12px;
-    }
-    .hero p {
-      color: var(--muted); max-width: 650px;
-      margin: 0 auto 24px; line-height: 1.9;
-    }
-    .hero-actions { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center;
-      border: 0; border-radius: 12px; padding: 12px 18px;
-      text-decoration: none; font-weight: 800; cursor: pointer;
-      transition: .2s;
-    }
-    .btn-primary { color: white; background: var(--primary); }
-    .btn-primary:hover { background: var(--primary2); transform: translateY(-2px); }
-    .btn-light { color: var(--primary); background: white; border: 1px solid var(--line); }
-
-    .quick-info {
-      display: grid; grid-template-columns: repeat(3,1fr);
-      gap: 13px; margin: 8px auto 34px;
-    }
-    .info {
-      background: var(--card); border: 1px solid var(--line);
-      border-radius: 15px; padding: 15px; text-align: center;
-    }
-    .info strong { display: block; color: var(--primary); font-size: 17px; }
-    .info small { color: var(--muted); }
-
-    section.content { padding: 20px 0 44px; }
-    .section-head {
-      display: flex; align-items: end; justify-content: space-between;
-      gap: 14px; margin: 14px 0 17px;
-    }
-    h2 { color: var(--primary); font-size: 25px; margin: 0 0 5px; }
-    .section-head p { color: var(--muted); margin: 0; font-size: 14px; }
-    .search-wrap {
-      display: flex; gap: 8px; width: min(390px,100%);
-      padding: 6px; background: var(--card);
-      border: 1px solid var(--line); border-radius: 13px;
-    }
-    .search-wrap input {
-      min-width: 0; flex: 1; border: 0; outline: 0;
-      background: transparent; color: var(--text); padding: 7px;
-    }
-    .search-wrap button {
-      border: 0; border-radius: 9px; background: var(--primary);
-      color: white; padding: 8px 13px; cursor: pointer;
-    }
-    .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 17px; }
-    .filter {
-      border: 1px solid var(--line); color: var(--muted);
-      background: var(--card); border-radius: 30px;
-      padding: 8px 13px; cursor: pointer; font-size: 13px;
-    }
-    .filter.active { color: white; background: var(--primary); border-color: var(--primary); }
-    .grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 15px; }
-    .tool {
-      background: var(--card); border: 1px solid var(--line);
-      border-radius: var(--radius); padding: 19px;
-      box-shadow: 0 5px 18px rgba(23,60,100,.035);
-      transition: .2s; min-width: 0;
-    }
-    .tool:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
-    .tool-top { display: flex; justify-content: space-between; align-items: start; gap: 10px; }
-    .ico {
-      width: 48px; height: 48px; border-radius: 14px;
-      background: var(--soft); display: grid; place-items: center;
-      font-size: 24px; flex: 0 0 auto;
-    }
-    .status {
-      color: #087b65; background: #e4f8f1;
-      border-radius: 20px; padding: 5px 9px; font-size: 10px; font-weight: 800;
-    }
-    .tool h3 { font-size: 17px; margin: 14px 0 6px; }
-    .tool p { color: var(--muted); font-size: 13px; line-height: 1.7; min-height: 44px; margin: 0 0 14px; }
-    .tool-action {
-      color: var(--primary2); font-weight: 850; font-size: 13px;
-      border: 0; background: transparent; padding: 0; cursor: pointer;
-      text-decoration: none;
-    }
-    .empty { display: none; padding: 30px; text-align: center; color: var(--muted); }
-
-    .about-box {
-      display: grid; grid-template-columns: 1.3fr 1fr; gap: 20px;
-      background: var(--card); border: 1px solid var(--line);
-      border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow);
-    }
-    .about-box p { color: var(--muted); line-height: 1.9; margin-bottom: 0; }
-    .contact-list { display: grid; gap: 10px; align-content: center; }
-    .contact-item {
-      background: var(--page); border-radius: 12px; padding: 12px 14px;
-      font-size: 14px;
-    }
-    .contact-item a { color: var(--primary2); font-weight: 800; text-decoration: none; }
-
-    footer {
-      margin-top: 25px; padding: 25px 0;
-      background: #102e59; color: #d9e8f7; text-align: center;
-      font-size: 13px; line-height: 1.8;
-    }
-    footer strong { color: white; }
-
-    /* Built-in tool popup */
-    .modal {
-      display: none; position: fixed; inset: 0; z-index: 50;
-      background: rgba(8,22,40,.62); padding: 18px;
-      align-items: center; justify-content: center;
-    }
-    .modal.show { display: flex; }
-    .modal-card {
-      width: min(620px,100%); max-height: 90vh; overflow: auto;
-      background: var(--card); color: var(--text);
-      border-radius: 20px; padding: 22px; box-shadow: var(--shadow);
-    }
-    .modal-head { display: flex; justify-content: space-between; gap: 12px; align-items: center; }
-    .modal-head h3 { margin: 0; color: var(--primary); }
-    .close {
-      border: 0; border-radius: 10px; background: var(--page);
-      padding: 8px 12px; cursor: pointer; font-size: 18px;
-    }
-    .field { display: grid; gap: 7px; margin: 15px 0; }
-    .field label { font-size: 13px; font-weight: 800; }
-    .field textarea, .field input, .field select {
-      width: 100%; border: 1px solid var(--line); border-radius: 11px;
-      padding: 12px; outline-color: var(--primary2);
-      background: var(--page); color: var(--text);
-    }
-    .field textarea { min-height: 130px; resize: vertical; }
-    .result {
-      background: var(--soft); border-radius: 12px;
-      padding: 13px; margin-top: 12px; white-space: pre-wrap;
-      overflow-wrap: anywhere; font-size: 14px;
-    }
-    .modal-actions { display: flex; gap: 9px; flex-wrap: wrap; margin-top: 12px; }
-    .hint { color: var(--muted); font-size: 12px; line-height: 1.7; }
-
-    body.dark {
-      --page: #0d1726; --card: #142338; --text: #e7eff9;
-      --muted: #a6b5c8; --line: #263b55; --soft: #1b3552;
-      --shadow: 0 12px 35px rgba(0,0,0,.22);
-    }
-    body.dark h1, body.dark h2, body.dark .tool h3 { color: #dcecff; }
-    body.dark .tag { background: #1b3552; color: #c4e5ff; }
-    body.dark .status { background: #123d36; color: #9cebd8; }
-
-    @media (max-width: 800px) {
-      .grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
-      .about-box { grid-template-columns: 1fr; }
-      .section-head { align-items: stretch; flex-direction: column; }
-    }
-    @media (max-width: 520px) {
-      .nav { min-height: 64px; }
-      .brand { font-size: 16px; }
-      .brand-logo { width: 37px; height: 37px; }
-      .nav-link { display: none; }
-      .hero { padding: 40px 0 25px; }
-      .quick-info { gap: 8px; }
-      .info { padding: 11px 5px; }
-      .info strong { font-size: 14px; }
-      .info small { font-size: 10px; }
-      .grid { grid-template-columns: 1fr; }
-      .tool { display: grid; grid-template-columns: 52px 1fr; column-gap: 12px; }
-      .tool-top { grid-column: 1; grid-row: 1 / span 3; }
-      .tool-top .status { display: none; }
-      .tool h3 { margin: 0 0 4px; }
-      .tool p { min-height: 0; margin-bottom: 8px; }
-      .tool-action { align-self: start; }
-      .about-box { padding: 18px; }
-    }
+    :root{--blue:#123b73;--blue2:#1769aa;--sky:#eaf4ff;--ink:#172b45;--muted:#64748b;--white:#fff}
+    *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif;background:#f5f8fc;color:var(--ink)}
+    header{background:linear-gradient(120deg,#102e59,#1675b9);color:white;padding:18px 5%;box-shadow:0 5px 20px #123b7320}
+    .nav{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:14px}
+    .brand{font-size:20px;font-weight:900;letter-spacing:.5px}.brand span{color:#9dd8ff}
+    .free{font-size:12px;border:1px solid #ffffff70;border-radius:30px;padding:7px 12px;white-space:nowrap}
+    main{max-width:1100px;margin:auto;padding:32px 5% 55px}
+    .hero{text-align:center;padding:30px 12px 28px}
+    .tag{display:inline-block;background:#dceeff;color:#15528b;border-radius:30px;padding:7px 13px;font-size:13px;font-weight:700}
+    h1{font-size:clamp(29px,6vw,48px);line-height:1.2;margin:16px 0 10px;color:#102f59}
+    .hero p{color:var(--muted);max-width:620px;margin:0 auto 22px;line-height:1.8}
+    .search{max-width:560px;margin:auto;display:flex;background:white;border:1px solid #d8e4f0;border-radius:14px;padding:6px;box-shadow:0 8px 28px #173c6410}
+    .search input{border:0;outline:0;flex:1;min-width:0;padding:12px;font-size:15px;background:transparent}
+    .search button{border:0;border-radius:10px;background:var(--blue);color:white;padding:0 18px;font-weight:700}
+    .section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:24px 0 16px}
+    h2{font-size:22px;margin:0;color:#16375f}.section-head small{color:var(--muted)}
+    .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+    .tool{background:white;border:1px solid #e2eaf3;border-radius:17px;padding:19px;text-align:left;box-shadow:0 5px 18px #173c6408;transition:.18s}
+    .tool:hover{transform:translateY(-3px);box-shadow:0 12px 28px #173c6415}
+    .ico{width:46px;height:46px;border-radius:13px;background:var(--sky);display:grid;place-items:center;font-size:23px;margin-bottom:12px}
+    .tool h3{font-size:17px;margin:0 0 6px}.tool p{font-size:13px;color:var(--muted);line-height:1.6;margin:0 0 13px}
+    .tool a{color:#1769aa;text-decoration:none;font-size:13px;font-weight:800}
+    .status{display:inline-block;background:#f1f5f9;color:#64748b;border-radius:20px;padding:4px 8px;font-size:10px;margin-left:5px}
+    .notice{margin-top:25px;background:#eaf4ff;border:1px solid #d4e8fb;padding:16px;border-radius:14px;color:#315779;font-size:13px;line-height:1.7}
+    footer{text-align:center;padding:24px;color:#718096;font-size:12px;border-top:1px solid #e5edf5}
+    @media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.section-head{align-items:start;flex-direction:column}}
+    @media(max-width:440px){main{padding-top:18px}.grid{grid-template-columns:1fr}.tool{display:grid;grid-template-columns:48px 1fr;column-gap:12px}.ico{grid-row:span 3;margin:0}.tool h3{align-self:end}.tool p{margin-bottom:6px}.tool a{align-self:start}.free{font-size:11px}}
   </style>
 </head>
-
 <body>
-  <header>
-    <div class="container nav">
-      <a class="brand" href="#">
-        <span class="brand-logo" id="logoIcon">BD</span>
-        <span id="brandName">BIJOY <span>DIGITAL</span></span>
-      </a>
-      <div class="nav-right">
-        <a class="nav-link" href="#tools">সকল টুলস</a>
-        <a class="nav-link" href="#about">আমাদের সম্পর্কে</a>
-        <a class="nav-link" href="#contact">যোগাযোগ</a>
-        <button class="theme-btn" id="themeBtn" type="button" aria-label="থিম পরিবর্তন">☾</button>
-      </div>
-    </div>
-  </header>
-
-  <main>
-    <section class="hero">
-      <div class="container">
-        <span class="tag" id="heroTag">✓ এক জায়গায় প্রয়োজনীয় ডিজিটাল টুলস</span>
-        <h1 id="heroTitle">আপনার ডিজিটাল কাজ,<br>এখন আরও সহজ</h1>
-        <p id="heroDescription">ছবি, লেখা, ডকুমেন্ট ও অনলাইন কাজের প্রয়োজনীয় টুলস ব্যবহার করুন সহজেই। দ্রুত, সহজ এবং মোবাইল-বান্ধব অভিজ্ঞতা।</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#tools">টুলস ব্যবহার করুন ↓</a>
-          <a class="btn btn-light" id="heroContact" href="#contact">যোগাযোগ করুন</a>
-        </div>
-      </div>
-    </section>
-
-    <div class="container">
-      <div class="quick-info">
-        <div class="info"><strong>সহজ ব্যবহার</strong><small>সব বয়সের ব্যবহারকারীর জন্য</small></div>
-        <div class="info"><strong>মোবাইল উপযোগী</strong><small>ফোন ও কম্পিউটারে চলবে</small></div>
-        <div class="info"><strong>দ্রুত সেবা</strong><small>এক জায়গায় দরকারি টুলস</small></div>
-      </div>
-    </div>
-
-    <section class="content container" id="tools">
-      <div class="section-head">
-        <div>
-          <h2 id="toolsHeading">আমাদের ডিজিটাল টুলস</h2>
-          <p id="toolsSubheading">আপনার প্রয়োজনীয় টুলটি খুঁজে নিন</p>
-        </div>
-        <div class="search-wrap">
-          <input id="searchInput" type="search" placeholder="টুলস খুঁজুন..." aria-label="টুলস খুঁজুন">
-          <button id="searchBtn" type="button">খুঁজুন</button>
-        </div>
-      </div>
-      <div class="filters" id="filters"></div>
-      <div class="grid" id="toolGrid"></div>
-      <div class="empty" id="emptyMessage">দুঃখিত, কোনো টুলস পাওয়া যায়নি। অন্য নামে খুঁজুন।</div>
-    </section>
-
-    <section class="content container" id="about">
-      <div class="about-box">
-        <div>
-          <h2 id="aboutHeading">BIJOY DIGITAL সম্পর্কে</h2>
-          <p id="aboutText">BIJOY DIGITAL একটি সহজ ডিজিটাল সার্ভিস প্ল্যাটফর্ম। এখানে প্রয়োজনীয় অনলাইন টুলস ও ডিজিটাল সেবার তথ্য এক জায়গায় সাজানো হয়েছে। আপনার মতামত ও পরামর্শ আমাদের কাছে গুরুত্বপূর্ণ।</p>
-        </div>
-        <div class="contact-list" id="contact">
-          <div class="contact-item">📍 <strong>ঠিকানা:</strong> <span id="addressText">সিহেব বাজার, কালাপাহাড়িয়া, আড়াইহাজার, নারায়ণগঞ্জ</span></div>
-          <div class="contact-item">📞 <strong>ফোন:</strong> <a id="phoneLink" href="tel:+8801XXXXXXXXX"><span id="phoneText">আপনার নম্বর যোগ করুন</span></a></div>
-          <div class="contact-item">💬 <strong>WhatsApp:</strong> <a id="whatsappLink" href="#" target="_blank" rel="noopener">মেসেজ করুন</a></div>
-          <div class="contact-item">🌐 <strong>Facebook:</strong> <a id="facebookLink" href="#" target="_blank" rel="noopener">আমাদের পেজ</a></div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="container">
-      <strong id="footerBrand">BIJOY DIGITAL</strong><br>
-      <span id="footerText">আপনার ডিজিটাল কাজ, এখন আরও সহজ।</span><br>
-      © <span id="year"></span> <span id="copyrightName">BIJOY DIGITAL</span> — সর্বস্বত্ব সংরক্ষিত।
-    </div>
-  </footer>
-
-  <div class="modal" id="toolModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal-card">
-      <div class="modal-head">
-        <h3 id="modalTitle">টুলস</h3>
-        <button class="close" id="closeModal" type="button" aria-label="বন্ধ করুন">✕</button>
-      </div>
-      <div id="modalBody"></div>
-    </div>
+<header>
+  <div class="nav">
+    <div class="brand">BIJOY <span>DIGITAL</span></div>
+    <div class="free">✓ সম্পূর্ণ ফ্রি</div>
   </div>
+</header>
+<main>
+  <section class="hero">
+    <span class="tag">এক জায়গায় প্রয়োজনীয় সব ডিজিটাল টুলস</span>
+    <h1>আপনার ডিজিটাল কাজ,<br>এখন আরও সহজ</h1>
+    <p>ছবি, PDF, ডকুমেন্ট ও ডিজাইনের দরকারি টুলস এক জায়গায়। কোনো অ্যাকাউন্ট ছাড়াই ব্যবহার করার লক্ষ্য নিয়ে তৈরি BIJOY DIGITAL।</p>
+    <div class="search">
+      <input id="searchInput" type="search" placeholder="কোন টুল খুঁজছেন? যেমন: PDF, ছবি..." aria-label="টুল খুঁজুন">
+      <button type="button" onclick="filterTools()">খুঁজুন</button>
+    </div>
+  </section>
 
-  <script>
-    /* =========================================================
-       ⭐ WEBSITE CONTROL PANEL
-       ওয়েবসাইটের বেশিরভাগ পরিবর্তন শুধু এই অংশে করলেই হবে।
-       নাম, লেখা, ফোন, ঠিকানা, রং এবং টুলস এখান থেকে বদলান।
-       ========================================================= */
-    const SITE = {
-      name: "BIJOY DIGITAL",
-      logo: "BD",
-      tagline: "✓ এক জায়গায় প্রয়োজনীয় ডিজিটাল টুলস",
-      title: "আপনার ডিজিটাল কাজ,<br>এখন আরও সহজ",
-      description: "ছবি, লেখা, ডকুমেন্ট ও অনলাইন কাজের প্রয়োজনীয় টুলস ব্যবহার করুন সহজেই। দ্রুত, সহজ এবং মোবাইল-বান্ধব অভিজ্ঞতা।",
-      aboutTitle: "BIJOY DIGITAL সম্পর্কে",
-      about: "BIJOY DIGITAL একটি সহজ ডিজিটাল সার্ভিস প্ল্যাটফর্ম। এখানে প্রয়োজনীয় অনলাইন টুলস ও ডিজিটাল সেবার তথ্য এক জায়গায় সাজানো হয়েছে। আপনার মতামত ও পরামর্শ আমাদের কাছে গুরুত্বপূর্ণ।",
-      address: "সিহেব বাজার, কালাপাহাড়িয়া, আড়াইহাজার, নারায়ণগঞ্জ",
-      phoneDisplay: "আপনার নম্বর যোগ করুন",
-      phone: "",       // উদাহরণ: 88017XXXXXXXX
-      whatsapp: "",    // উদাহরণ: 88017XXXXXXXX (শুধু সংখ্যা)
-      facebook: "",    // Facebook পেজের সম্পূর্ণ লিংক
-      footer: "আপনার ডিজিটাল কাজ, এখন আরও সহজ।",
-      primaryColor: "#123b73",
-      secondaryColor: "#1769aa",
-      accentColor: "#16a6a1"
-    };
+  <div class="section-head">
+    <h2>আমাদের টুলস</h2>
+    <small id="toolCount">৮টি বিভাগ</small>
+  </div>
+  <section class="grid" id="toolGrid">
+    <article class="tool" data-search="passport photo পাসপোর্ট ছবি">
+      <div class="ico">🪪</div><h3>পাসপোর্ট সাইজ ছবি</h3>
+      <p>ছবি নির্দিষ্ট মাপে সাজানোর টুল।</p><a href="#coming">শিগগিরই আসছে <span class="status">Coming soon</span></a>
+    </article>
+    <article class="tool" data-search="background remove ব্যাকগ্রাউন্ড">
+      <div class="ico">🖼️</div><h3>ব্যাকগ্রাউন্ড রিমুভ</h3>
+      <p>ছবির ব্যাকগ্রাউন্ড পরিবর্তনের সুবিধা।</p><a href="#coming">শিগগিরই আসছে <span class="status">Coming soon</span></a>
+    </article>
+    <article class="tool" data-search="image resize compress kb ছবি রিসাইজ">
+      <div class="ico">📐</div><h3>ছবি রিসাইজ ও KB</h3>
+      <p>ছবির সাইজ ও ফাইলের পরিমাণ কমানোর টুল।</p><a href="#coming">শিগগিরই আসছে <span class="status">Coming soon</span></a>
+    </article>
+    <article class="tool" data-search="pdf merge compress convert পিডিএফ">
+      <div class="ico">📄</div><h3>PDF Tools</h3>
+      <p>PDF কমপ্রেস, একত্র করা ও কনভার্ট।</p><a href="#coming">শিগগিরই আসছে <span class="status">Coming soon</span></a>
+    </article>
+    <article class="tool" data-search="application বাংলা আবেদনপত্র document">
+      <div class="ico">✍️</div><h3>বাংলা আবেদনপত্র</h3>
+      <p>প্রয়োজনীয় আবেদনপত্রের খসড়া তৈরি।</p><a href="#coming">শিগগিরই আসছে <span class="status">Coming soon</span></a>
+    </article>
+    <article class="tool" data-search="poster banner design পোস্টার ব্যানার">
+      <div class="ico">🎨</div><h3>পোস্টার ও ব্যানার</h3>
+      <p>সহজে ডিজাইন তৈরির টুল।</p><a href="#coming">শিগগিরই আসছে <span class="status">Coming soon</span></a>
+    </article>
+    <article class="tool" data-search="visiting card business card ভিজিটিং কার্ড">
+      <div class="ico">💳</div><h3>ভিজিটিং কার্ড</h3>
+      <p>নিজের বা প্রতিষ্ঠানের কার্ড ডিজাইন।</p><a href="#coming">শিগগিরই আসছে <span class="status">Coming soon</span></a>
+    </article>
+    <article class="tool" data-search="form online document ফর্ম ডকুমেন্ট">
+      <div class="ico">🗂️</div><h3>অনলাইন ডকুমেন্ট</h3>
+      <p>দরকারি ফর্ম ও ডকুমেন্ট সহায়তা।</p><a href="#coming">শিগগিরই আসছে <span class="status">Coming soon</span></a>
+    </article>
+  </section>
 
-    /* =========================================================
-       🧰 TOOL LIST
-       নতুন টুল যোগ করতে নিচের তালিকায় একটি নতুন { } যোগ করুন।
-       type: "word" = শব্দ গণনা, "case" = বড়/ছোট হাতের লেখা,
-       "image" = ছবি কমপ্রেস, "link" = অন্য ওয়েবসাইটের লিংক।
-       link টাইপে url অবশ্যই বসাবেন।
-       ========================================================= */
-    const TOOLS = [
-      {
-        title: "শব্দ ও অক্ষর গণনা",
-        description: "বাংলা বা ইংরেজি লেখার শব্দ, অক্ষর ও লাইনের সংখ্যা জানুন।",
-        icon: "📝", category: "লেখা", type: "word", status: "চালু"
-      },
-      {
-        title: "লেখা সাজানোর টুল",
-        description: "ইংরেজি লেখাকে বড় হাতের, ছোট হাতের বা বাক্যের মতো করুন।",
-        icon: "🔠", category: "লেখা", type: "case", status: "চালু"
-      },
-      {
-        title: "ছবি কমপ্রেস",
-        description: "ছবির ফাইলের সাইজ কমিয়ে JPG বা PNG হিসেবে সংরক্ষণ করুন।",
-        icon: "🖼️", category: "ছবি", type: "image", status: "চালু"
-      },
-      {
-        title: "PDF টুলস",
-        description: "PDF সম্পর্কিত সেবা ব্যবহার করতে এখানে আপনার পছন্দের টুলের লিংক দিন।",
-        icon: "📄", category: "PDF", type: "link", url: "https://www.ilovepdf.com/", status: "বাহ্যিক টুল"
-      },
-      {
-        title: "ডিজাইন সার্ভিস",
-        description: "পোস্টার, ব্যানার, ভিজিটিং কার্ডসহ ডিজাইনের কাজে যোগাযোগ করুন।",
-        icon: "🎨", category: "ডিজাইন", type: "link", url: "", status: "যোগাযোগ"
-      },
-      {
-        title: "অনলাইন সেবা",
-        description: "আপনার প্রয়োজনীয় অনলাইন সার্ভিসের লিংক এখানে যুক্ত করুন।",
-        icon: "🌐", category: "অন্যান্য", type: "link", url: "", status: "শীঘ্রই"
-      }
-    ];
-
-    /* =============== নিচের কোড সাধারণত বদলানোর দরকার নেই =============== */
-    const $ = (id) => document.getElementById(id);
-    let activeCategory = "সব";
-    let searchTerm = "";
-
-    function applySiteSettings() {
-      document.documentElement.style.setProperty("--primary", SITE.primaryColor);
-      document.documentElement.style.setProperty("--primary2", SITE.secondaryColor);
-      document.documentElement.style.setProperty("--accent", SITE.accentColor);
-      $("logoIcon").textContent = SITE.logo;
-      $("brandName").innerHTML = SITE.name.replace(" DIGITAL", ' <span>DIGITAL</span>');
-      $("heroTag").textContent = SITE.tagline;
-      $("heroTitle").innerHTML = SITE.title;
-      $("heroDescription").textContent = SITE.description;
-      $("aboutHeading").textContent = SITE.aboutTitle;
-      $("aboutText").textContent = SITE.about;
-      $("addressText").textContent = SITE.address;
-      $("phoneText").textContent = SITE.phoneDisplay;
-      $("footerBrand").textContent = SITE.name;
-      $("copyrightName").textContent = SITE.name;
-      $("footerText").textContent = SITE.footer;
-      $("year").textContent = new Date().getFullYear();
-
-      if (SITE.phone) $("phoneLink").href = "tel:+" + SITE.phone;
-      else $("phoneLink").removeAttribute("href");
-
-      if (SITE.whatsapp) {
-        $("whatsappLink").href = "https://wa.me/" + SITE.whatsapp;
-      } else {
-        $("whatsappLink").href = "#contact";
-      }
-      if (SITE.facebook) $("facebookLink").href = SITE.facebook;
-      else $("facebookLink").href = "#contact";
-    }
-
-    function renderFilters() {
-      const categories = ["সব", ...new Set(TOOLS.map(t => t.category))];
-      $("filters").innerHTML = categories.map(c =>
-        `<button class="filter ${c === activeCategory ? "active" : ""}" data-category="${escapeHTML(c)}" type="button">${escapeHTML(c)}</button>`
-      ).join("");
-      document.querySelectorAll(".filter").forEach(btn => {
-        btn.addEventListener("click", () => {
-          activeCategory = btn.dataset.category;
-          renderFilters();
-          renderTools();
-        });
-      });
-    }
-
-    function renderTools() {
-      const filtered = TOOLS.filter(t => {
-        const matchesCategory = activeCategory === "সব" || t.category === activeCategory;
-        const haystack = (t.title + " " + t.description + " " + t.category).toLowerCase();
-        return matchesCategory && haystack.includes(searchTerm.toLowerCase());
-      });
-      $("toolGrid").innerHTML = filtered.map((t, i) => `
-        <article class="tool">
-          <div class="tool-top">
-            <div class="ico">${escapeHTML(t.icon)}</div>
-            <span class="status">${escapeHTML(t.status || "চালু")}</span>
-          </div>
-          <h3>${escapeHTML(t.title)}</h3>
-          <p>${escapeHTML(t.description)}</p>
-          <button class="tool-action" type="button" data-tool-index="${TOOLS.i
+  <div class="notice" id="coming">
+    <strong>ℹ️ গুরুত্বপূর্ণ:</strong> এটি BIJOY DIGITAL-এর প্রথম হোমপেজ সংস্করণ। টুলগুলোর কাজ একে একে যুক্ত করা হবে। কিছু উন্নত সুবিধার জন্য আলাদা সার্ভার বা API লাগতে পারে; সেগুলো যুক্ত না হওয়া পর্যন্ত কোনো টুলকে চালু বলে দেখানো হবে না।
+  </div>
+</main>
+<footer>© 2026 BIJOY DIGITAL · সবার জন্য বিনামূল্যে ডিজিটাল টুলস</footer>
+<script>
+function filterTools(){
+  const q=document.getElementById('searchInput').value.trim().toLowerCase();
+  const cards=[...document.querySelectorAll('.tool')];
+  let shown=0;
+  cards.forEach(card=>{
+    const match=!q || (card.innerText+' '+card.dataset.search).toLowerCase().includes(q);
+    card.style.display=match?'':'none';
+    if(match) shown++;
+  });
+  document.getElementById('toolCount').textContent=shown+'টি বিভাগ';
+}
+document.getElementById('searchInput').addEventListener('input',filterTools);
+</script>
+</body>
+</html>
