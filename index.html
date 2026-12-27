@@ -1,437 +1,108 @@
 
-<!DOCTYPE html>
-<html lang="bn">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BIJOY DIGITAL - Shop Software</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#071326;color:#fff;font-family:Arial,sans-serif}
-header{padding:17px;background:#102b52;text-align:center;border-bottom:2px solid #168cff}
-header h1{color:#42a5ff;margin:0}
-header p{font-size:12px;color:#b8cce8}
-nav{display:flex;gap:8px;padding:12px;overflow-x:auto;background:#0d203c}
-button{border:0;border-radius:8px;background:#168cff;color:white;padding:11px 14px;cursor:pointer;font-weight:bold}
-button:active{opacity:.7}
-.container{max-width:1100px;margin:auto;padding:15px}
-.hero{padding:25px 15px;background:linear-gradient(120deg,#12447d,#087fd7);border-radius:14px;text-align:center}
-.hero h2{font-size:27px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin-top:15px}
-.card{background:#112747;border:1px solid #284a75;padding:17px;border-radius:12px;cursor:pointer;text-align:center}
-.card:hover{border-color:#42a5ff;background:#18385f}
-.card .ico{font-size:30px}
-.card h3{font-size:15px}
-.section{background:#102443;border:1px solid #294b73;border-radius:12px;padding:17px;margin:14px 0}
-h2,h3{color:#54b0ff}
-input,textarea,select{width:100%;padding:12px;margin:7px 0 13px;border-radius:8px;border:1px solid #345579;background:#081a32;color:white}
-textarea{min-height:100px}
-label{font-size:13px;color:#c5d9f3}
-.hidden{display:none!important}
-.tool{display:none}
-.tool.active{display:block}
-.back{background:#425b7b;margin-bottom:10px}
-.danger{background:#c83939}
-.green{background:#16885b}
-.muted{color:#aabbd1;font-size:12px}
-.row{display:flex;gap:8px;flex-wrap:wrap}
-.row>*{flex:1}
-table{width:100%;border-collapse:collapse;margin:12px 0}
-td,th{border:1px solid #45617e;padding:9px;text-align:left;font-size:13px}
-footer{text-align:center;padding:22px;color:#aabbd1}
-.result{padding:12px;background:#071b32;border-radius:8px;margin-top:10px;white-space:pre-wrap}
-</style>
-</head>
-<body>
-
-<header>
-<h1 id="shopTitle">BIJOY DIGITAL</h1>
-<p>ALL-IN-ONE COMPUTER SHOP MANAGEMENT SYSTEM</p>
-</header>
-
-<nav>
-<button onclick="home()">🏠 হোম</button>
-<button onclick="openTool('admin')">⚙️ Admin</button>
-<button onclick="openTool('bill')">🧾 বিল</button>
-<button onclick="openTool('calculator')">🧮 ক্যালকুলেটর</button>
-</nav>
-
-<div class="container">
-
-<div id="home">
-<div class="hero">
-<h2>BIJOY DIGITAL</h2>
-<p>আপনার দোকানের সকল ডিজিটাল কাজ এক জায়গায়</p>
-</div>
-
-<div class="section">
-<h3>📊 দোকানের হিসাব</h3>
-<div class="row">
-<div><label>আজকের বিক্রি</label><h2 id="todaySales">৳ ০</h2></div>
-<div><label>সার্ভিস সংখ্যা</label><h2 id="serviceCount">০</h2></div>
-</div>
-</div>
-
-<h3>🖥️ সকল টুলস ও সার্ভিস</h3>
-<div class="grid">
-<div class="card" onclick="openTool('calculator')"><div class="ico">🧮</div><h3>ক্যালকুলেটর</h3></div>
-<div class="card" onclick="openTool('bill')"><div class="ico">🧾</div><h3>বিল / ক্যাশ মেমো</h3></div>
-<div class="card" onclick="openTool('image')"><div class="ico">🖼️</div><h3>ছবি রিসাইজ</h3></div>
-<div class="card" onclick="openTool('compress')"><div class="ico">📷</div><h3>ছবি KB কমানো</h3></div>
-<div class="card" onclick="openTool('passport')"><div class="ico">🪪</div><h3>পাসপোর্ট ছবি</h3></div>
-<div class="card" onclick="openTool('writer')"><div class="ico">📝</div><h3>লেখালেখি ও কম্পোজ</h3></div>
-<div class="card" onclick="openTool('print')"><div class="ico">🖨️</div><h3>প্রিন্ট</h3></div>
-<div class="card" onclick="openTool('customers')"><div class="ico">👥</div><h3>কাস্টমার হিসাব</h3></div>
-<div class="card" onclick="openTool('accounts')"><div class="ico">💰</div><h3>আয়-ব্যয়</h3></div>
-<div class="card" onclick="openTool('services')"><div class="ico">💻</div><h3>সার্ভিস তালিকা</h3></div>
-<div class="card" onclick="openTool('converter')"><div class="ico">🔄</div><h3>ইউনিট কনভার্টার</h3></div>
-<div class="card" onclick="openTool('admin')"><div class="ico">⚙️</div><h3>অ্যাডমিন প্যানেল</h3></div>
-</div>
-</div>
-
-<!-- Calculator -->
-<div id="calculator" class="tool section">
-<button class="back" onclick="home()">← ফিরে যান</button>
-<h2>🧮 ক্যালকুলেটর</h2>
-<input id="calcDisplay" placeholder="হিসাব লিখুন" inputmode="decimal">
-<div class="grid">
-<button onclick="calcAdd('7')">7</button><button onclick="calcAdd('8')">8</button><button onclick="calcAdd('9')">9</button><button onclick="calcAdd('/')">÷</button>
-<button onclick="calcAdd('4')">4</button><button onclick="calcAdd('5')">5</button><button onclick="calcAdd('6')">6</button><button onclick="calcAdd('*')">×</button>
-<button onclick="calcAdd('1')">1</button><button onclick="calcAdd('2')">2</button><button onclick="calcAdd('3')">3</button><button onclick="calcAdd('-')">−</button>
-<button onclick="calcAdd('0')">0</button><button onclick="calcAdd('.')">.</button><button onclick="calculate()">=</button><button onclick="calcAdd('+')">+</button>
-</div>
-<button class="danger" onclick="document.getElementById('calcDisplay').value=''">Clear</button>
-</div>
-
-<!-- Bill -->
-<div id="bill" class="tool section">
-<button class="back" onclick="home()">← ফিরে যান</button>
-<h2>🧾 ক্যাশ মেমো / বিল</h2>
-<label>কাস্টমারের নাম</label><input id="billCustomer" placeholder="নাম">
-<label>মোবাইল নম্বর</label><input id="billPhone" placeholder="ফোন">
-<label>সার্ভিসের নাম</label><input id="billItem" placeholder="যেমন: ফটোকপি">
-<div class="row">
-<div><label>পরিমাণ</label><input id="billQty" type="number" value="1" min="1"></div>
-<div><label>একক মূল্য</label><input id="billPrice" type="number" value="0" min="0"></div>
-</div>
-<button onclick="addBillItem()">বিলের আইটেম যোগ</button>
-<div id="billItems"></div>
-<h3 id="billTotal">মোট: ৳০</h3>
-<button class="green" onclick="saveBill()">বিল সংরক্ষণ</button>
-<button onclick="printBill()">বিল প্রিন্ট</button>
-<div id="billPrint" class="result"></div>
-</div>
-
-<!-- Image resize -->
-<div id="image" class="tool section">
-<button class="back" onclick="home()">← ফিরে যান</button>
-<h2>🖼️ ছবি রিসাইজ</h2>
-<input type="file" id="resizeFile" accept="image/*">
-<label>প্রস্থ (Pixel)</label><input id="resizeWidth" type="number" value="300">
-<label>উচ্চতা (Pixel)</label><input id="resizeHeight" type="number" value="300">
-<button onclick="resizeImage(false)">ছবি তৈরি করুন</button>
-<div id="resizeResult"></div>
-</div>
-
-<!-- Compress -->
-<div id="compress" class="tool section">
-<button class="back" onclick="home()">← ফিরে যান</button>
-<h2>📷 ছবি KB কমানো</h2>
-<input type="file" id="compressFile" accept="image/*">
-<label>ছবির গুণমান</label>
-<select id="quality">
-<option value=".8">ভালো মান</option>
-<option value=".6">মাঝারি মান</option>
-<option value=".4">ছোট ফাইল</option>
-</select>
-<button onclick="compressImage()">Compress Image</button>
-<div id="compressResult"></div>
-</div>
-
-<!-- Passport -->
-<div id="passport" class="tool section">
-<button class="back" onclick="home()">← ফিরে যান</button>
-<h2>🪪 পাসপোর্ট ছবি তৈরি</h2>
-<p class="muted">ছবি নির্বাচন করে প্রয়োজনমতো মাপ দিন।</p>
-<input type="file" id="passFile" accept="image/*">
-<label>প্রস্থ</label><input type="number" id="passW" value="300">
-<label>উচ্চতা</label><input type="number" id="passH" value="300">
-<label>ব্যাকগ্রাউন্ড</label>
-<select id="passBg"><option value="#ffffff">সাদা</option><option value="#168cff">নীল</option><option value="#e9f1ff">হালকা নীল</option></select>
-<button onclick="makePassport()">তৈরি করুন</button>
-<div id="passResult"></div>
-</div>
-
-<!-- Writer -->
-<div id="writer" class="tool section">
-<button class="back" onclick="home()">← ফিরে যান</button>
-<h2>📝 কম্পোজ / লেখালেখি</h2>
-<input id="docTitle" placeholder="ডকুমেন্টের শিরোনাম">
-<textarea id="docText" style="min-height:250px" placeholder="এখানে বাংলা বা ইংরেজিতে লিখুন..."></textarea>
-<button onclick="printDocument()">প্রিন্ট / PDF</button>
-<button onclick="downloadText()">TXT ডাউনলোড</button>
-</div>
-
-<!-- Print -->
-<div id="print" class="tool section">
-<button class="back" onclick="home()">← ফিরে যান</button>
-<h2>🖨️ প্রিন্ট ম্যানেজার</h2>
-<p>আপনার লেখা বা বিল প্রিন্ট করতে নিচের বাটন চাপুন।</p>
-<button onclick="printDocument()">ডকুমেন্ট প্রিন্ট</button>
-<button onclick="printBill()">বিল প্রিন্ট</button>
-<p class="muted">প্রিন্ট করার জন্য মোবাইল বা কম্পিউটারের প্রিন্ট সুবিধা লাগবে।</p>
-</div>
-
-<!-- Customers -->
-<div id="customers" class="tool section">
-<button class="back" onclick="home()">← ফিরে যান</button>
-<h2>👥 কাস্টমার হিসাব</h2>
-<input id="custName" placeholder="কাস্টমারের নাম">
-<input id="custPhone" placeholder="ফোন নম্বর">
-<input id="custDue" type="number" placeholder="বাকি টাকা">
-<button onclick="addCustomer()">কাস্টমার সংরক্ষণ</button>
-<div id="customerList"></div>
-</div>
-
-<!-- Accounts -->
-<div id="accounts" class="tool section">
-<button class="back" onclick="home()">← ফিরে যান</button>
-<h2>💰 আয়-ব্যয় হিসাব</h2>
-<select id="accountType"><option value="income">আয়</option><option value="expense">ব্যয়</option></select>
-<input id="accountTitle" placeholder="বিবরণ">
-<input id="accountAmount" type="number" placeholder="টাকার পরিমাণ">
-<button onclick="addAccount()">হিসাব সংরক্ষণ</button>
-<div id="accountSummary"></div>
-<div id="accountList"></div>
-</div>
-
-<!-- Services -->
-<div id="services" class="tool section">
-<button class="back" onclick="home()">← ফিরে যান</button>
-<h2>💻 সার্ভিস তালিকা</h2>
-<input id="newService" placeholder="নতুন সার্ভিসের নাম">
-<input id="newServicePrice" type="number" placeholder="মূল্য">
-<button onclick="addService()">সার্ভিস যোগ</button>
-<div id="serviceList"></div>
-</div>
-
-<!-- Converter -->
-<div id="converter" class="tool section">
-<button class="back" onclick="home()">← ফিরে যান</button>
-<h2>🔄 ইউনিট কনভার্টার</h2>
-<select id="convertType">
-<option value="cm">ইঞ্চি থেকে সেন্টিমিটার</option>
-<option value="inch">সেন্টিমিটার থেকে ইঞ্চি</option>
-<option value="kb">KB থেকে MB</option>
-<option value="mb">MB থেকে KB</option>
-</select>
-<input id="convertInput" type="number" placeholder="পরিমাণ">
-<button onclick="convertUnit()">হিসাব করুন</button>
-<div id="convertResult" class="result"></div>
-</div>
-
-<!-- Admin -->
-<div id="admin" class="tool section">
-<button class="back" onclick="home()">← ফিরে যান</button>
-<h2>⚙️ অ্যাডমিন প্যানেল</h2>
-<div id="adminLogin">
-<input id="adminPass" type="password" placeholder="অ্যাডমিন পাসওয়ার্ড">
-<button onclick="adminLogin()">লগইন</button>
-<p class="muted">প্রাথমিক পাসওয়ার্ড: 123456</p>
-</div>
-<div id="adminArea" class="hidden">
-<h3>দোকানের সেটিংস</h3>
-<label>দোকানের নাম</label>
-<input id="settingName">
-<label>নতুন পাসওয়ার্ড (খালি রাখলে অপরিবর্তিত থাকবে)</label>
-<input id="settingPass" type="password">
-<button onclick="saveSettings()">সেভ করুন</button>
-<h3>ডেটা ব্যাকআপ</h3>
-<button onclick="backup()">Backup Download</button>
-<input type="file" id="restoreFile" accept=".json">
-<button onclick="restore()">Backup Restore</button>
-<button class="danger" onclick="logout()">লগআউট</button>
-</div>
-</div>
-
-</div>
-
-<footer>BIJOY DIGITAL © 2026<br>সিহেব বাজার, কালাপাহাড়িয়া, আড়াইহাজার, নারায়ণগঞ্জ</footer>
-
-<script>
-const DB="bijoy_shop_v1";
-const defaults={
-name:"BIJOY DIGITAL",password:"123456",
-services:[{name:"ফটোকপি",price:2},{name:"প্রিন্ট",price:5},{name:"অনলাইন আবেদন",price:100}],
-customers:[],accounts:[],sales:[]
-};
-let db;
-try{db=JSON.parse(localStorage.getItem(DB))||defaults}catch(e){db=defaults}
-function save(){localStorage.setItem(DB,JSON.stringify(db))}
-function home(){
-document.querySelectorAll(".tool").forEach(x=>x.classList.remove("active"));
-document.getElementById("home").classList.remove("hidden");
-updateHome();
-}
-function openTool(id){
-document.getElementById("home").classList.add("hidden");
-document.querySelectorAll(".tool").forEach(x=>x.classList.remove("active"));
-document.getElementById(id).classList.add("active");
-if(id==="customers")renderCustomers();
-if(id==="accounts")renderAccounts();
-if(id==="services")renderServiceList();
-if(id==="admin"){
-document.getElementById("adminLogin").classList.remove("hidden");
-document.getElementById("adminArea").classList.add("hidden");
-}
-}
-function updateHome(){
-document.getElementById("shopTitle").textContent=db.name;
-document.getElementById("todaySales").textContent="৳ "+db.sales.reduce((a,b)=>a+b.total,0);
-document.getElementById("serviceCount").textContent=db.services.length;
-}
-function calcAdd(v){document.getElementById("calcDisplay").value+=v}
-function calculate(){
-let x=document.getElementById("calcDisplay").value;
-if(!/^[0-9+\-*/.() ]+$/.test(x)){alert("ভুল হিসাব");return}
-try{
-let result=Function('"use strict";return ('+x+')')();
-document.getElementById("calcDisplay").value=Number(result.toFixed(6));
-}catch(e){alert("হিসাব করা যাচ্ছে না")}
-}
-let items=[];
-function addBillItem(){
-let name=document.getElementById("billItem").value.trim();
-let qty=Number(document.getElementById("billQty").value);
-let price=Number(document.getElementById("billPrice").value);
-if(!name||qty<=0||price<0){alert("সঠিক তথ্য দিন");return}
-items.push({name,qty,price,total:qty*price});
-document.getElementById("billItem").value="";
-renderBill();
-}
-function renderBill(){
-let total=items.reduce((a,b)=>a+b.total,0);
-document.getElementById("billItems").innerHTML=
-"<table><tr><th>সার্ভিস</th><th>পরিমাণ</th><th>মূল্য</th><th>মোট</th></tr>"+
-items.map(x=>"<tr><td>"+escapeHTML(x.name)+"</td><td>"+x.qty+"</td><td>"+x.price+"</td><td>"+x.total+"</td></tr>").join("")+"</table>";
-document.getElementById("billTotal").textContent="মোট: ৳"+total;
-}
-function billHTML(){
-let name=document.getElementById("billCustomer").value||"সাধারণ কাস্টমার";
-let phone=document.getElementById("billPhone").value;
-let total=items.reduce((a,b)=>a+b.total,0);
-return "<h2>"+escapeHTML(db.name)+"</h2><p>সিহেব বাজার, কালাপাহাড়িয়া, আড়াইহাজার, নারায়ণগঞ্জ</p><hr><p>কাস্টমার: "+escapeHTML(name)+"</p><p>ফোন: "+escapeHTML(phone)+"</p><table><tr><th>সার্ভিস</th><th>পরিমাণ</th><th>মোট</th></tr>"+items.map(x=>"<tr><td>"+escapeHTML(x.name)+"</td><td>"+x.qty+"</td><td>"+x.total+"</td></tr>").join("")+"</table><h3>সর্বমোট: ৳"+total+"</h3><p>ধন্যবাদ। আবার আসবেন।</p>";
-}
-function saveBill(){
-if(!items.length){alert("আগে আইটেম যোগ করুন");return}
-let total=items.reduce((a,b)=>a+b.total,0);
-db.sales.push({date:new Date().toLocaleDateString(),total});
-save();document.getElementById("billPrint").textContent="বিল সংরক্ষিত হয়েছে। মোট ৳"+total;
-updateHome();
-}
-function printHTML(html){
-let w=window.open("","_blank");
-if(!w){alert("প্রিন্ট পপআপ বন্ধ আছে। ব্রাউজারে Pop-ups অনুমতি দিন।");return}
-w.document.write("<html><head><meta charset='UTF-8'><title>Print</title><style>body{font-family:Arial;padding:20px;color:#111}table{width:100%;border-collapse:collapse}td,th{border:1px solid #555;padding:8px}</style></head><body>"+html+"</body></html>");
-w.document.close();w.focus();w.print();
-}
-function printBill(){if(!items.length){alert("বিল খালি");return}printHTML(billHTML())}
-function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function loadImage(file,callback){
-if(!file){alert("ছবি নির্বাচন করুন");return}
-if(!file.type.startsWith("image/")){alert("ছবির ফাইল নির্বাচন করুন");return}
-let img=new Image(),url=URL.createObjectURL(file);
-img.onload=()=>{callback(img);URL.revokeObjectURL(url)};
-img.onerror=()=>{alert("ছবি খোলা যায়নি");URL.revokeObjectURL(url)};
-img.src=url;
-}
-function makeCanvas(img,w,h,bg){
-let c=document.createElement("canvas");c.width=w;c.height=h;
-let ctx=c.getContext("2d");
-if(bg){ctx.fillStyle=bg;ctx.fillRect(0,0,w,h)}
-ctx.drawImage(img,0,0,w,h);return c;
-}
-function showImageResult(canvas,id,filename){
-let box=document.getElementById(id);box.innerHTML="";
-let img=document.createElement("img");
-img.src=canvas.toDataURL("image/jpeg",.9);
-img.style.cssText="max-width:100%;margin-top:15px;border-radius:8px";
-let link=document.createElement("a");
-link.href=img.src;link.download=filename;link.textContent="⬇ ছবি ডাউনলোড";
-link.style.cssText="display:block;color:#55b5ff;margin-top:12px";
-box.append(img,link);
-}
-function resizeImage(){
-let f=document.getElementById("resizeFile").files[0];
-let w=Number(document.getElementById("resizeWidth").value);
-let h=Number(document.getElementById("resizeHeight").value);
-if(w<1||h<1||w>5000||h>5000){alert("সঠিক মাপ দিন");return}
-loadImage(f,img=>showImageResult(makeCanvas(img,w,h),"resizeResult","bijoy-resized.jpg"));
-}
-function compressImage(){
-let f=document.getElementById("compressFile").files[0];
-loadImage(f,img=>{
-let c=document.createElement("canvas");c.width=img.width;c.height=img.height;
-c.getContext("2d").drawImage(img,0,0);
-let q=Number(document.getElementById("quality").value);
-let url=c.toDataURL("image/jpeg",q);
-let box=document.getElementById("compressResult");
-box.innerHTML="";
-let p=document.createElement("p");p.textContent="নতুন ছবির আনুমানিক সাইজ: "+Math.round((url.length*3/4)/1024)+" KB";
-let a=document.createElement("a");a.href=url;a.download="bijoy-compressed.jpg";a.textContent="ছবি ডাউনলোড";
-a.style.color="#55b5ff";box.append(p,a);
-});
-}
-function makePassport(){
-let f=document.getElementById("passFile").files[0];
-let w=Number(document.getElementById("passW").value),h=Number(document.getElementById("passH").value);
-if(w<1||h<1||w>2000||h>2000){alert("সঠিক মাপ দিন");return}
-loadImage(f,img=>showImageResult(makeCanvas(img,w,h,document.getElementById("passBg").value),"passResult","bijoy-passport.jpg"));
-}
-function printDocument(){
-let title=document.getElementById("docTitle").value||"Document";
-let txt=document.getElementById("docText").value;
-printHTML("<h2>"+escapeHTML(title)+"</h2><div style='white-space:pre-wrap'>"+escapeHTML(txt)+"</div>");
-}
-function downloadText(){
-let text=document.getElementById("docText").value;
-let blob=new Blob([text],{type:"text/plain;charset=utf-8"});
-let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="bijoy-document.txt";a.click();URL.revokeObjectURL(a.href);
-}
-function addCustomer(){
-let name=document.getElementById("custName").value.trim();
-let phone=document.getElementById("custPhone").value.trim();
-let due=Number(document.getElementById("custDue").value);
-if(!name){alert("নাম লিখুন");return}
-db.customers.push({name,phone,due});save();
-document.getElementById("custName").value="";
-document.getElementById("custPhone").value="";
-document.getElementById("custDue").value="";
-renderCustomers();
-}
-function renderCustomers(){
-document.getElementById("customerList").innerHTML=db.customers.map((x,i)=>"<div class='result'>"+escapeHTML(x.name)+" | "+escapeHTML(x.phone)+" | বাকি ৳"+x.due+" <button class='danger' onclick='deleteCustomer("+i+")'>মুছুন</button></div>").join("");
-}
-function deleteCustomer(i){if(confirm("মুছবেন?")){db.customers.splice(i,1);save();renderCustomers()}}
-function addAccount(){
-let type=document.getElementById("accountType").value;
-let title=document.getElementById("accountTitle").value.trim();
-let amount=Number(document.getElementById("accountAmount").value);
-if(!title||amount<=0){alert("সঠিক তথ্য দিন");return}
-db.accounts.push({type,title,amount,date:new Date().toLocaleDateString()});
-save();renderAccounts();
-document.getElementById("accountTitle").value="";
-document.getElementById("accountAmount").value="";
-}
-function renderAccounts(){
-let income=db.accounts.filter(x=>x.type==="income").reduce((a,b)=>a+b.amount,0);
-let expense=db.accounts.filter(x=>x.type==="expense").reduce((a,b)=>a+b.amount,0);
-document.getElementById("accountSummary").innerHTML="<div class='result'>মোট আয়: ৳"+income+"<br>মোট ব্যয়: ৳"+expense+"<br>বাকি: ৳"+(income-expense)+"</div>";
-document.getElementById("accountList").innerHTML=db.accounts.map(x=>"<div class='result'>"+escapeHTML(x.title)+" | "+x.date+" | ৳"+x.amount+" ("+(x.type==="income"?"আয়":"ব্যয়")+")</div>").join("");
-}
 function addService(){
 let name=document.getElementById("newService").value.trim();
 let price=Number(document.getElementById("newServicePrice").value);
 if(!name){alert("নাম লিখুন");return}
-db.services.push({name,price});save();renderServiceList();updateHome();
-document.getElementById(
+db.services.push({name,price});
+save();
+renderServiceList();
+updateHome();
+document.getElementById("newService").value="";
+document.getElementById("newServicePrice").value="";
+}
+
+function renderServiceList(){
+document.getElementById("serviceList").innerHTML=db.services.map((s,i)=>
+"<div class='result'>"+escapeHTML(s.name)+" | ৳"+s.price+
+" <button onclick='editService("+i+")'>Edit</button>"+
+" <button class='danger' onclick='removeService("+i+")'>Delete</button></div>"
+).join("");
+}
+
+function editService(i){
+let name=prompt("নতুন নাম",db.services[i].name);
+if(name===null)return;
+let price=prompt("নতুন মূল্য",db.services[i].price);
+if(price===null)return;
+db.services[i]={name:name,price:Number(price)||0};
+save();
+renderServiceList();
+updateHome();
+}
+
+function removeService(i){
+if(confirm("সার্ভিস মুছবেন?")){
+db.services.splice(i,1);
+save();
+renderServiceList();
+updateHome();
+}
+}
+
+function convertUnit(){
+let v=Number(document.getElementById("convertInput").value);
+let t=document.getElementById("convertType").value;
+let r=t==="cm"?v*2.54:t==="inch"?v/2.54:t==="kb"?v/1024:v*1024;
+document.getElementById("convertResult").textContent="ফলাফল: "+r.toFixed(3);
+}
+
+function adminLogin(){
+if(document.getElementById("adminPass").value===db.password){
+document.getElementById("adminLogin").classList.add("hidden");
+document.getElementById("adminArea").classList.remove("hidden");
+document.getElementById("settingName").value=db.name;
+}else alert("পাসওয়ার্ড ভুল");
+}
+
+function saveSettings(){
+let name=document.getElementById("settingName").value.trim();
+if(name)db.name=name;
+let pass=document.getElementById("settingPass").value;
+if(pass){
+if(pass.length<6){alert("কমপক্ষে ৬ অক্ষর দিন");return}
+db.password=pass;
+}
+save();
+updateHome();
+alert("সেটিংস সংরক্ষণ হয়েছে");
+}
+
+function logout(){
+document.getElementById("adminArea").classList.add("hidden");
+document.getElementById("adminLogin").classList.remove("hidden");
+document.getElementById("adminPass").value="";
+}
+
+function backup(){
+let blob=new Blob([JSON.stringify(db,null,2)],{type:"application/json"});
+let a=document.createElement("a");
+a.href=URL.createObjectURL(blob);
+a.download="bijoy-shop-backup.json";
+a.click();
+URL.revokeObjectURL(a.href);
+}
+
+function restore(){
+let f=document.getElementById("restoreFile").files[0];
+if(!f){alert("ফাইল নির্বাচন করুন");return}
+let r=new FileReader();
+r.onload=()=>{
+try{
+let d=JSON.parse(r.result);
+if(!Array.isArray(d.services)||!Array.isArray(d.customers)||
+!Array.isArray(d.accounts)||!Array.isArray(d.sales))throw Error();
+if(!confirm("পুরোনো ডেটা বদলে যাবে। চালিয়ে যাবেন?"))return;
+db=d;
+save();
+updateHome();
+alert("Backup Restore হয়েছে");
+}catch(e){alert("ভুল Backup ফাইল")}
+};
+r.readAsText(f);
+}
+
+save();
+updateHome();
+</script>
+</body>
+</html>
